@@ -36,7 +36,7 @@ const WEBTOON = [
     { key: "bookkor", name: "북코 소설", js: "bookkor.js", kt: true },
     { key: "tokinovel", name: "토끼 소설", js: "tokinovel.js", kt: true, abroad: true },
     { key: "mangadex", name: "망가덱스", js: "mangadex.js", addr: "mangadex.org" },
-    { key: "yatoon", name: "야툰", js: "yatoon.js", addr: "yatoon279.asia" },
+    { key: "yatoon", name: "야툰", js: "yatoon.js" },
 ];
 
 async function getJson(url) {
