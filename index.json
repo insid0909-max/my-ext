@@ -44,28 +44,6 @@
     "notes": ""
   },
   {
-    "name": "AVFLIX",
-    "id": 1720450904,
-    "baseUrl": "https://kr6.avflix.co",
-    "lang": "ko",
-    "typeSource": "single",
-    "iconUrl": "https://raw.githubusercontent.com/insid0909-max/my-ext/main/icon.png",
-    "dateFormat": "",
-    "dateFormatLocale": "",
-    "isNsfw": true,
-    "hasCloudflare": false,
-    "sourceCodeUrl": "https://raw.githubusercontent.com/insid0909-max/my-ext/main/anime/avflix.js",
-    "apiUrl": "",
-    "version": "0.1.5",
-    "isManga": false,
-    "itemType": 1,
-    "isFullData": false,
-    "appMinVerReq": "0.5.0",
-    "additionalParams": "",
-    "sourceCodeLanguage": 1,
-    "notes": ""
-  },
-  {
     "name": "티비룸",
     "id": 1230463291,
     "baseUrl": "https://tvroom49.org",

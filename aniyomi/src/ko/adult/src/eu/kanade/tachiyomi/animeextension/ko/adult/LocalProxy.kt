@@ -61,6 +61,16 @@ internal object LocalProxy {
         return "http://127.0.0.1:${port()}/t/$sid/$tid.m3u8"
     }
 
+    private val FILES = ConcurrentHashMap<String, Pair<ByteArray, String>>()
+
+    /** 확장이 만든 글자 파일(예: 풀어 낸 WEBVTT 자막)을 재생기가 받을 수 있는 앱 안 주소로 */
+    fun file(text: String, name: String, type: String): String {
+        if (FILES.size > 40) FILES.clear()
+        val fid = System.currentTimeMillis().toString(36) + (FILES.size + 1)
+        FILES[fid] = text.toByteArray() to type
+        return "http://127.0.0.1:${port()}/f/$fid/$name"
+    }
+
     private fun enc(u: String) = Base64.encodeToString(u.toByteArray(), Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
 
     private fun dec(s: String) = String(Base64.decode(s, Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING))
@@ -107,6 +117,10 @@ internal object LocalProxy {
         val head = first.startsWith("HEAD")
         val parts = first.split(" ").getOrNull(1).orEmpty().substringBefore('?').trim('/').split('/')
         val out = c.getOutputStream()
+        if (parts.getOrNull(0) == "f") {
+            val f = FILES[parts.getOrNull(1).orEmpty()] ?: return@use reply(out, 404, "text/plain", ByteArray(0), head, "no-file")
+            return@use reply(out, 200, f.second, f.first, head)
+        }
         val sess = parts.getOrNull(1)?.let { SESSIONS[it] }
         if (sess == null) return@use reply(out, 404, "text/plain", ByteArray(0), head, "no-session")
         when (parts.getOrNull(0)) {

@@ -28,11 +28,6 @@ class AdultFactory : AnimeSourceFactory {
             list.add(ErrorSource("xHamster 오류", e))
         }
         try {
-            list.add(Avflix())
-        } catch (e: Throwable) {
-            list.add(ErrorSource("AVFLIX 오류", e))
-        }
-        try {
             list.add(XVideos())
         } catch (e: Throwable) {
             list.add(ErrorSource("xVideos 오류", e))
@@ -41,6 +36,11 @@ class AdultFactory : AnimeSourceFactory {
             list.add(Javtiful())
         } catch (e: Throwable) {
             list.add(ErrorSource("Javtiful 오류", e))
+        }
+        try {
+            list.add(Avovo())
+        } catch (e: Throwable) {
+            list.add(ErrorSource("아보보 오류", e))
         }
         return list
     }
