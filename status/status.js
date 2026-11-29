@@ -9,9 +9,9 @@ const path = require("path");
 const RAW = "https://raw.githubusercontent.com/insid0909-max/";
 // 지금 쓰는 확장 (보관함에 넣은 것은 빼고). js: 망가요미 파일 이름, kt: 애니요미 있음, abroad: 해외에서 막혀 감시 작업이 확인 못 함
 const ANIME = [
-    { key: "gogotv", name: "고고티비", js: "gogotv.js", kt: true },
     { key: "tvchak", name: "티비착", js: "tvchak.js", kt: true, abroad: true },
-    { key: "hoohootv", name: "후후티비", kt: true, abroad: true },
+    { key: "hoohootv", name: "후후티비", js: "hoohootv.js", kt: true, abroad: true },
+    { key: "zzapflix", dkey: "zzap", name: "짭플릭스", js: "zzapflix.js", abroad: true },
     { key: "tvwiki", name: "티비위키", js: "tvwiki.js", kt: true, abroad: true },
     { key: "kotbc", name: "코티비씨", js: "kotbc.js", abroad: true },
     { key: "anilife", name: "애니라이프", js: "anilife.js", kt: true, abroad: true },
@@ -36,6 +36,7 @@ const WEBTOON = [
     { key: "bookkor", name: "북코 소설", js: "bookkor.js", kt: true },
     { key: "tokinovel", name: "토끼 소설", js: "tokinovel.js", kt: true, abroad: true },
     { key: "mangadex", name: "망가덱스", js: "mangadex.js", addr: "mangadex.org" },
+    { key: "yatoon", name: "야툰", js: "yatoon.js", addr: "yatoon279.asia" },
 ];
 
 async function getJson(url) {
@@ -123,8 +124,8 @@ async function rows(sites, src) {
     let bad = 0;
     for (const s of sites) {
         const st = ((src.status || {}).items || {})[s.key] || {};
-        const listed = (((src.domains || {}).domains || {})[s.key] || {}).baseUrl || "";
-        const listedAt = (((src.domains || {}).domains || {})[s.key] || {}).updated || "";
+        const listed = (((src.domains || {}).domains || {})[s.dkey || s.key] || {}).baseUrl || "";
+        const listedAt = (((src.domains || {}).domains || {})[s.dkey || s.key] || {}).updated || "";
         const addr = host(listed || st.origin) || s.addr || "—";
         let check;
         // 해외 차단 사이트와 매일 점검 목록에 없는 확장은 서버가 답하는지로 간접 확인
@@ -202,7 +203,10 @@ function runLine(label, state) {
         getJson(W + "main/monitor/config.json"),
     ]);
     const anime = await rows(ANIME, { status: aStatus, domains: read("domains.json"), changelog: read("changelog.json"), index: read("mangayomi/anime_index.json"), config: read("mangayomi/tools/monitor/config.json") });
-    const webtoon = await rows(WEBTOON, { status: wStatus, domains: wDomains, changelog: wLog, index: [...(wIndex || []), ...(wNovel || [])], config: wConfig });
+    // 야툰처럼 애니 저장소 만화 목록(manga_index.json)에 있는 웹툰 확장은 애니 저장소의 목록·업데이트 내역도 봄 (2026-11-29)
+    const aLog = read("changelog.json") || {};
+    const wLog2 = Object.assign({}, wLog || {}, { items: Object.assign({}, (aLog.items || {}), ((wLog || {}).items || {})) });
+    const webtoon = await rows(WEBTOON, { status: wStatus, domains: wDomains, changelog: wLog2, index: [...(wIndex || []), ...(wNovel || []), ...(read("mangayomi/manga_index.json") || [])], config: wConfig });
     const bad = anime.bad + webtoon.bad;
     const head = "| 확장 | 지금 주소 | 점검 | 버전 | 마지막 업데이트 |\n|---|---|---|---|---|";
     const md = `# 확장 상태판
