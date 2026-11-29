@@ -82,10 +82,65 @@ class Avovo : AnimeHttpSource(), ConfigurableAnimeSource {
 
     override val client: OkHttpClient = network.client.newBuilder()
         .apply { interceptors().add(0, FriendlyNet) }
+        .addInterceptor { chain -> domainIntercept(chain) }
         .build()
 
+    // 주소 확인용 (위 주소 찾기 인터셉터를 거치지 않음)
     private val quick: OkHttpClient by lazy {
-        client.newBuilder().connectTimeout(4, TimeUnit.SECONDS).callTimeout(8, TimeUnit.SECONDS).build()
+        network.client.newBuilder().connectTimeout(4, TimeUnit.SECONDS).callTimeout(8, TimeUnit.SECONDS).build()
+    }
+
+    // 사이트 요청이 연결 실패·5xx·접근 차단(451)이면 새 주소를 찾아 한 번 더 (곁가지 확인은 이때만)
+    private fun domainIntercept(chain: okhttp3.Interceptor.Chain): Response {
+        val req = chain.request()
+        val host = req.url.host
+        val ours = pref(PREF_FOLLOW, "true") != "false" && HOST_REGEX.matches(host) && host == hostOf(baseUrl)
+        fun retry(): Response? = discover(host)?.let { found -> chain.proceed(req.newBuilder().url(req.url.newBuilder().host(found).build()).build()) }
+        val res = try {
+            chain.proceed(req)
+        } catch (e: java.io.IOException) {
+            if (!ours) throw e
+            return retry() ?: throw e
+        }
+        if (ours && (res.code >= 500 || res.code == 451)) {
+            val again = retry()
+            if (again != null) {
+                res.close()
+                return again
+            }
+        }
+        return res
+    }
+
+    @Volatile private var lastDiscover = 0L
+
+    /** 새 주소 찾기 (1분에 한 번): ① 저장소 주소 목록(domains.json) ② 지금 주소가 넘겨 주는 주소(301·302) — 진짜 사이트일 때만 */
+    @Synchronized
+    private fun discover(cur: String): String? {
+        val now = System.currentTimeMillis()
+        if (now - lastDiscover < 60_000L) return null
+        lastDiscover = now
+        val listed = runCatching {
+            quick.newCall(GET(DOMAINS_URL)).execute().use { r ->
+                hostOf(JSONObject(r.body.string()).optJSONObject("domains")?.optJSONObject(KEY)?.optString("baseUrl").orEmpty())
+            }
+        }.getOrDefault("")
+        if (listed.isNotEmpty() && listed != cur && HOST_REGEX.matches(listed) && isSite("https://$listed")) {
+            adopt("https://$listed")
+            note("접속 안 돼 주소 목록 $listed 로 바꿈")
+            return listed
+        }
+        val to = runCatching {
+            quick.newBuilder().followRedirects(false).followSslRedirects(false).build()
+                .newCall(GET("https://$cur/", h())).execute().use { r -> if (r.code in 300..399) hostOf(r.header("Location").orEmpty()) else "" }
+        }.getOrDefault("")
+        if (to.isNotEmpty() && to != cur && HOST_REGEX.matches(to) && isSite("https://$to")) {
+            adopt("https://$to")
+            note("넘김 → $to 로 바꿈")
+            return to
+        }
+        note("접속 안 됨 · 새 주소를 못 찾음")
+        return null
     }
 
     override fun headersBuilder(): Headers.Builder = super.headersBuilder()
@@ -118,30 +173,13 @@ class Avovo : AnimeHttpSource(), ConfigurableAnimeSource {
     private fun followLater() {
         if (pref(PREF_FOLLOW, "true") == "false" || following) return
         val now = System.currentTimeMillis()
-        val moved = now - (pref(PREF_MOVED_AT, "0").toLongOrNull() ?: 0L) >= 3600_000L
         val listed = now - (pref(PREF_LISTED_AT, "0").toLongOrNull() ?: 0L) >= 6 * 3600_000L
-        if (!moved && !listed) return
+        if (!listed) return
         following = true
         Thread {
             try {
                 val site = baseUrl
                 val cur = hostOf(site)
-                // ① 1시간에 한 번: 지금 주소가 다른 주소로 넘겨 주면(301·302) 진짜 사이트일 때 그 주소로
-                if (moved) {
-                    prefs()?.edit()?.putString(PREF_MOVED_AT, now.toString())?.apply()
-                    val to = runCatching {
-                        quick.newBuilder().followRedirects(false).followSslRedirects(false).build()
-                            .newCall(GET("$site/", h())).execute().use { r -> if (r.code in 300..399) hostOf(r.header("Location").orEmpty()) else "" }
-                    }.getOrDefault("")
-                    if (to.isNotEmpty() && to != cur && HOST_REGEX.matches(to)) {
-                        if (isSite("https://$to")) {
-                            adopt("https://$to")
-                            note("넘김 → $to 로 바꿈")
-                            return@Thread
-                        }
-                        note("넘김 → $to (확인 안 돼 그대로)")
-                    }
-                }
                 // ② 6시간에 한 번: 저장소 주소 목록(domains.json)에 더 새 주소가 있고 진짜 사이트면 그 주소로
                 if (listed) {
                     prefs()?.edit()?.putString(PREF_LISTED_AT, now.toString())?.apply()
@@ -249,7 +287,10 @@ class Avovo : AnimeHttpSource(), ConfigurableAnimeSource {
         val actor = filters.filterIsInstance<ActorFilter>().firstOrNull()?.state?.trim().orEmpty()
         val genre = filters.filterIsInstance<GenreFilter>().firstOrNull()?.state?.trim().orEmpty()
         val studio = filters.filterIsInstance<StudioFilter>().firstOrNull()?.state?.trim().orEmpty()
-        if (paste == null && actor.isEmpty() && genre.isEmpty() && studio.isEmpty()) return super.fetchSearchAnime(page, query, filters)
+        if (paste == null && actor.isEmpty() && genre.isEmpty() && studio.isEmpty()) {
+            if (q.isEmpty() || page > 1) return super.fetchSearchAnime(page, query, filters)
+            return super.fetchSearchAnime(page, query, filters).map { r -> if (r.animes.isNotEmpty()) r else respell(q, filters) ?: r }
+        }
         return Observable.fromCallable {
             if (paste != null) {
                 val origin = "https://" + paste.groupValues[1].lowercase()
@@ -272,6 +313,36 @@ class Avovo : AnimeHttpSource(), ConfigurableAnimeSource {
                 prefSearch(actor, genre, studio, idxOf(filters), page)
             }
         }
+    }
+
+    /**
+     * 검색 결과가 0개면 다시 찾기 (망가요미판과 같은 방법): 품번 모양("YMDD177" → "YMDD-177") · 기호 뺀 검색어 · 앞쪽 단어 ·
+     * 띄어쓰기 뺀 검색어 · 앞부분 — 최대 6번, 글자·숫자만 비교해 검색어가 든 작품만
+     */
+    private fun respell(q: String, filters: AnimeFilterList): AnimesPage? {
+        fun squash(x: String) = java.text.Normalizer.normalize(x, java.text.Normalizer.Form.NFC).replace(Regex("[^\\p{L}\\p{N}]"), "").lowercase()
+        val want = squash(q)
+        if (want.length < 2) return null
+        val tries = LinkedHashSet<String>()
+        fun add(t: String) {
+            if (t.length >= 2 && t != q) tries.add(t)
+        }
+        CODE_QUERY.matchEntire(q)?.let { m -> add("${m.groupValues[1]}-${m.groupValues[2]}${m.groupValues[3]}".uppercase()) }
+        val plain = q.replace(Regex("[^\\p{L}\\p{N}\\s]+"), " ").replace(Regex("\\s+"), " ").trim()
+        val words = plain.split(" ").filter { it.isNotEmpty() }
+        val joined = q.replace(Regex("\\s+"), "")
+        add(plain)
+        if (words.size > 2) add(words.dropLast(1).joinToString(" "))
+        if (words.size > 1) add(words.take((words.size + 1) / 2).joinToString(" "))
+        add(joined)
+        if (joined.length > 2) add(joined.take(maxOf(2, (joined.length + 1) / 2)))
+        for (t in tries.take(6)) {
+            val hit = runCatching {
+                client.newCall(searchAnimeRequest(1, t, filters)).execute().use { searchAnimeParse(it) }.animes.filter { squash(it.title).contains(want) }
+            }.getOrDefault(emptyList())
+            if (hit.isNotEmpty()) return AnimesPage(hit, false)
+        }
+        return null
     }
 
     private fun prefIds(kind: String, text: String): List<String> {
@@ -621,13 +692,13 @@ class Avovo : AnimeHttpSource(), ConfigurableAnimeSource {
         private const val PREF_FOLLOW = "pref_auto_follow"
         private const val PREF_SUB = "pref_subtitles"
         private const val PREF_NOTE = "pref_listed_note"
-        private const val PREF_MOVED_AT = "pref_moved_at"
         private const val PREF_LISTED_AT = "pref_listed_at"
         private const val SUB_BUDGET_MS = 15_000L
         private const val SUB_PARALLEL = 12
 
         private val KST = TimeZone.getTimeZone("Asia/Seoul")
         private val HOST_REGEX = Regex("""^(?:(\d{1,3})\.)?avovo(\d{0,3})\.[a-z]{2,6}$""")
+        private val CODE_QUERY = Regex("""^\s*([a-z]{2,6})[\s_-]*(\d{2,5})([a-z]?)\s*$""", RegexOption.IGNORE_CASE)
         private val PASTE_REGEX = Regex("""^(?:https?://)?((?:\d{1,3}\.)?avovo\d{0,3}\.[a-z]{2,6})(/[^#]*)?$""", RegexOption.IGNORE_CASE)
         private val WORK_PATH = Regex("""^/v/[a-z0-9]+/\d+/""", RegexOption.IGNORE_CASE)
         private val CARD_LINK = Regex("""^(?:https?://[^/]+)?(/v/[a-z0-9]+/\d+/)(?:\?.*)?$""", RegexOption.IGNORE_CASE)

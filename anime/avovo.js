@@ -8,7 +8,7 @@ const mangayomiSources = [{
     "itemType": 1,
     "isNsfw": true,
     "hasCloudflare": false,
-    "version": "0.1.3",
+    "version": "0.1.4",
     "dateFormat": "",
     "dateFormatLocale": "",
     "pkgPath": "anime/avovo.js"
@@ -63,9 +63,18 @@ let SITE = DEFAULT_SITE;
 
 // ---------- 저장값 ----------
 function prefs() { try { return new SharedPreferences(); } catch (e) { return null; } }
+// 설정 화면에 있는 키 — 이 키만 get(설정 화면 값)도 읽음 (다른 키에 get 을 쓰면 앱이 확장을 다시 실행하며 반복될 수 있음)
+const PREF_KEYS = ["avovo_domain", "avovo_auto", "avovo_sub", "avovo_quality"];
 function gget(k, d) {
     const dd = d === undefined ? "" : d;
-    try { const p = prefs(); const v = p ? p.getString(k, dd) : null; return v === null || v === undefined ? dd : String(v); } catch (e) { return dd; }
+    try {
+        const p = prefs();
+        if (!p) return dd;
+        const v = p.getString(k, "");
+        if (v !== null && v !== undefined && String(v) !== "") return String(v);
+        if (PREF_KEYS.indexOf(k) >= 0) { const g = p.get(k); if (g !== null && g !== undefined && String(g) !== "") return String(g); }
+        return dd;
+    } catch (e) { return dd; }
 }
 function gset(k, v) { try { const p = prefs(); if (p) p.setString(k, String(v)); } catch (e) { /* 저장 실패는 무시 */ } }
 function hostOf(u) { return String(u || "").replace(/^https?:\/\//, "").replace(/[/?#].*$/, "").replace(/^www\./, "").toLowerCase(); }
@@ -113,21 +122,6 @@ function adopt(origin) {
 }
 async function followWork(client) {
     const cur = hostOf(SITE);
-    // ① 1시간에 한 번: 지금 주소가 다른 주소로 넘겨 주면(301·302) 진짜 사이트일 때 그 주소로
-    if (Date.now() - (Number(gget("avovo_moved_at", "0")) || 0) >= 3600000) {
-        gset("avovo_moved_at", Date.now());
-        try {
-            const c = new Client({ useDartHttpClient: true, followRedirects: false, timeout: 4, connectTimeout: 3 });
-            const r = await c.get(SITE + "/", { "User-Agent": UA });
-            const code = Number(r.statusCode);
-            const hit = Object.entries(r.headers || {}).find(([k]) => k.toLowerCase() === "location");
-            const to = hostOf(hit ? hit[1] : "");
-            if (code >= 300 && code < 400 && to && to !== cur && HOST_RE.test(to)) {
-                if (await isSite(client, "https://" + to)) { adopt("https://" + to); return note(`넘김 → ${to} 로 바꿈`); }
-                note(`넘김 → ${to} (확인 안 돼 그대로)`);
-            }
-        } catch (e) { /* 아래 목록 확인으로 */ }
-    }
     // ② 6시간에 한 번: 저장소 주소 목록(domains.json)에 더 새 주소가 있고 진짜 사이트면 그 주소로
     if (Date.now() - (Number(gget("avovo_listed_at", "0")) || 0) < 6 * 3600000) return;
     gset("avovo_listed_at", Date.now());
@@ -140,6 +134,27 @@ async function followWork(client) {
     if (!HOST_RE.test(listed) || listed === cur || hostNum(listed) < hostNum(cur)) return note(`같음 (${cur})`);
     if (await isSite(client, "https://" + listed)) { adopt("https://" + listed); return note(`새 주소 ${listed} 로 바꿈`); }
     note(`${listed} 가 아직 안 열려 그대로`);
+}
+// 접속이 안 될 때: ① 저장소 주소 목록(domains.json) ② 지금 주소가 넘겨 주는 주소(301·302) — 진짜 사이트일 때만 (1분에 한 번)
+async function discoverSite(client) {
+    if (Date.now() - (Number(gget("avovo_discover_at", "0")) || 0) < 60000) return false;
+    gset("avovo_discover_at", Date.now());
+    const cur = hostOf(SITE);
+    try {
+        const r = await client.get(DOMAINS_URL, {});
+        const listed = hostOf(((JSON.parse(String(r.body || "{}")).domains || {})[KEY] || {}).baseUrl);
+        if (listed && listed !== cur && HOST_RE.test(listed) && (await isSite(client, "https://" + listed))) { adopt("https://" + listed); note(`접속 안 돼 주소 목록 ${listed} 로 바꿈`); return true; }
+    } catch (e) { /* 다음 방법 */ }
+    try {
+        const c = new Client({ useDartHttpClient: true, followRedirects: false, timeout: 4, connectTimeout: 3 });
+        const r = await c.get(SITE + "/", { "User-Agent": UA });
+        const hit = Object.entries(r.headers || {}).find(([k]) => k.toLowerCase() === "location");
+        const to = hostOf(hit ? hit[1] : "");
+        const code = Number(r.statusCode);
+        if (code >= 300 && code < 400 && to && to !== cur && HOST_RE.test(to) && (await isSite(client, "https://" + to))) { adopt("https://" + to); note(`넘김 → ${to} 로 바꿈`); return true; }
+    } catch (e) { /* 못 찾음 */ }
+    note("접속 안 됨 · 새 주소를 못 찾음");
+    return false;
 }
 async function notesWork(client) {
     try { const r = await client.get(NOTES_URL, {}), b = String(r.body || ""); if (Number(r.statusCode) === 200 && b.trim().startsWith("{")) gset("notes_json", b); } catch (e) { /* 다음 기회 */ }
@@ -377,7 +392,6 @@ class DefaultExtension extends MProvider {
     constructor() {
         super();
         this.client = new Client({ timeout: 25 });
-        syncSite();
     }
 
     getHeaders(referer) {
@@ -393,6 +407,17 @@ class DefaultExtension extends MProvider {
     }
 
     async page(path, referer) {
+        try {
+            return await this.pageOnce(path, referer);
+        } catch (e) {
+            // 연결 실패·5xx·451 일 때만 새 주소를 찾아 한 번 더 (404 등은 그대로)
+            if (!/접속 실패 \[(?!HTTP 4(?!51))/.test(String((e && e.message) || e))) throw e;
+            if (gget("avovo_auto", "true") === "false" || !(await discoverSite(this.client))) throw e;
+            return this.pageOnce(path, referer);
+        }
+    }
+
+    async pageOnce(path, referer) {
         let res = null, err = "";
         try { res = await this.client.get(this.abs(path), this.getHeaders(referer)); } catch (e) { err = String((e && e.message) || e).substring(0, 80); }
         if (!res) throw new Error(`아보보 접속 실패 [${err}] · 설정에서 새 주소를 넣어 주세요 (현재 ${hostOf(SITE)})`);
@@ -663,4 +688,39 @@ class DefaultExtension extends MProvider {
     DefaultExtension.prototype.getVideoList = function () { syncSite(); return gv.apply(this, arguments); };
     const gf = DefaultExtension.prototype.getFilterList;
     DefaultExtension.prototype.getFilterList = function () { syncSite(); return gf.apply(this, arguments); };
+})();
+
+// ---------- 검색 띄어쓰기 (0.1.4, 다른 확장과 같은 방법) ----------
+// 결과가 0개일 때만: 기호를 뺀 검색어·앞쪽 단어·띄어쓰기 뺀 검색어·앞부분으로 최대 6번 다시 찾아, 글자·숫자만 비교해 검색어가 든 작품만
+(function () {
+    const base = DefaultExtension.prototype.search;
+    DefaultExtension.prototype.search = async function (query, page, filters) {
+        const r = await base.apply(this, arguments);
+        const q = String(query || "").trim();
+        if (!q || Number(page) > 1 || /^(?:https?:\/\/|[\w-]+(?:\.[\w-]+)+(?:[/?#]|$))/i.test(q) || (r && r.list && r.list.length)) return r;
+        const squash = (x) => String(x || "").normalize("NFC").replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
+        const want = squash(q);
+        if (want.length < 2) return r;
+        const tries = [];
+        const add = (t) => { if (t && t.length >= 2 && t !== q && tries.indexOf(t) < 0) tries.push(t); };
+        const plain = q.replace(/[^\p{L}\p{N}\s]+/gu, " ").replace(/\s+/g, " ").trim();
+        const words = plain.split(" ").filter((w) => w);
+        const joined = q.replace(/\s+/g, "");
+        // 품번은 "YMDD-177" 모양이어야 찾아짐 → "YMDD177"·"ymdd 177" 은 영문과 숫자 사이에 하이픈
+        const code = q.replace(/^\s*([a-z]{2,6})[\s_-]*(\d{2,5})([a-z]?)\s*$/i, (m, x, y, z) => `${x}-${y}${z}`.toUpperCase());
+        if (code !== q && /-/.test(code)) add(code);
+        add(plain);
+        if (words.length > 2) add(words.slice(0, words.length - 1).join(" "));
+        if (words.length > 1) add(words.slice(0, Math.ceil(words.length / 2)).join(" "));
+        add(joined);
+        if (joined.length > 2) add(joined.substring(0, Math.max(2, Math.ceil(joined.length / 2))));
+        for (const t of tries.slice(0, 6)) {
+            try {
+                const r2 = await base.call(this, t, 1, filters);
+                const hit = ((r2 && r2.list) || []).filter((x) => squash(x && x.name).includes(want));
+                if (hit.length) return { list: hit, hasNextPage: false };
+            } catch (e) { /* 다음 방법으로 */ }
+        }
+        return r;
+    };
 })();
