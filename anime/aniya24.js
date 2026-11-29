@@ -8,7 +8,7 @@ const mangayomiSources = [{
     "itemType": 1,
     "isNsfw": false,
     "hasCloudflare": false,
-    "version": "0.1.13",
+    "version": "0.1.14",
     "dateFormat": "",
     "dateFormatLocale": "",
     "pkgPath": "anime/aniya24.js"
@@ -121,18 +121,12 @@ function listCachePut(key, r) {
     }
 }
 function cfLine() {
+    // 0.1.14: 측정용 숫자(유지 시간·목록 시간·시도 기록)는 빼고 마지막 통과 시각만
     const pass = Number(cfPref("aniya24_cf_pass")) || 0;
-    const kept = cfPref("aniya24_cf_kept");
-    const last = cfPref("aniya24_last_list");
-    const lastCf = cfPref("aniya24_last_cf_list");
     const z = (n) => String(n).padStart(2, "0");
     const d = new Date(pass + 9 * 3600000);
     const parts = [pass ? `마지막 통과 ${z(d.getUTCMonth() + 1)}.${z(d.getUTCDate())} ${z(d.getUTCHours())}:${z(d.getUTCMinutes())}` : "통과 기록 없음"];
-    if (kept !== "") parts.push(`이전 통과 유지 약 ${kept}분`);
-    if (lastCf) parts.push("보안 확인 거친 목록 " + lastCf);
-    if (last) parts.push("마지막 목록 " + last);
-    const tr = cfPref("aniya24_last_trace");
-    return "🛡 보안 확인: " + parts.join(" · ") + (tr ? ` [${tr}]` : "");
+    return "🛡 보안 확인: " + parts.join(" · ");
 }
 
 async function siteWait() {
