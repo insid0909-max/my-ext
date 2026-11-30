@@ -8,7 +8,7 @@ const mangayomiSources = [{
     "itemType": 1,
     "isNsfw": false,
     "hasCloudflare": false,
-    "version": "0.1.14",
+    "version": "0.1.15",
     "dateFormat": "",
     "dateFormatLocale": "",
     "pkgPath": "anime/aniya24.js"
@@ -89,6 +89,14 @@ function cfChallenge() {
     if (cfPref("aniya24_cf_wait") === "1") return;
     const pass = Number(cfPref("aniya24_cf_pass")) || 0;
     cfPref("aniya24_cf_kept", pass ? String(Math.floor((Date.now() - pass) / 60000)) : "");
+    // 0.1.15: 통과~다음 확인 간격을 최근 5번 기억 → 🛡 줄에 "보통 약 N분 유지"
+    if (pass) {
+        let a = [];
+        try { a = JSON.parse(cfPref("aniya24_cf_kepts") || "[]"); } catch (e) { a = []; }
+        a.push(Math.max(1, Math.round((Date.now() - pass) / 60000)));
+        cfPref("aniya24_cf_kepts", JSON.stringify(a.slice(-5)));
+    }
+    cfPref("aniya24_cf_need", String(Date.now()));
     cfPref("aniya24_cf_wait", "1");
 }
 function cfPassed() {
@@ -121,12 +129,17 @@ function listCachePut(key, r) {
     }
 }
 function cfLine() {
-    // 0.1.14: 측정용 숫자(유지 시간·목록 시간·시도 기록)는 빼고 마지막 통과 시각만
+    // 0.1.15: 마지막 통과 시각 + 보통 유지 시간(최근 5번 가운데 값) + 다시 필요할 때쯤 (다른 확장 🛡 줄과 같은 모양)
     const pass = Number(cfPref("aniya24_cf_pass")) || 0;
     const z = (n) => String(n).padStart(2, "0");
-    const d = new Date(pass + 9 * 3600000);
-    const parts = [pass ? `마지막 통과 ${z(d.getUTCMonth() + 1)}.${z(d.getUTCDate())} ${z(d.getUTCHours())}:${z(d.getUTCMinutes())}` : "통과 기록 없음"];
-    return "🛡 보안 확인: " + parts.join(" · ");
+    const hm = (t) => { const d = new Date(Number(t) + 9 * 3600000); return `${z(d.getUTCHours())}:${z(d.getUTCMinutes())}`; };
+    let a = [];
+    try { a = JSON.parse(cfPref("aniya24_cf_kepts") || "[]").filter((x) => x > 0).sort((x, y) => x - y); } catch (e) { a = []; }
+    const med = a.length ? a[Math.floor(a.length / 2)] : 0;
+    const keep = med ? ` · 보통 약 ${med >= 120 ? Math.round(med / 60) + "시간" : med + "분"} 유지` : "";
+    if (cfPref("aniya24_cf_wait") === "1") return `🛡 인증 필요 (${hm(Number(cfPref("aniya24_cf_need")) || Date.now())}부터) — 숨은 웹뷰로 자동 통과 중, 안 되면 지구본(웹뷰)으로` + keep;
+    if (!pass) return "🛡 보안 확인: 통과 기록 없음";
+    return `🛡 마지막 인증 ${hm(pass)}` + (med ? keep + ` → ${hm(pass + med * 60000)}쯤 다시 필요` : " · 유지 시간 재는 중");
 }
 
 async function siteWait() {
@@ -567,7 +580,7 @@ class DefaultExtension extends MProvider {
         // 1.5초마다 같은 주소를 화면 안에서 다시 받아 봄(사이트가 준 통과 쿠키 그대로)
         const script = "(function(){var done=false;function send(h){if(done)return;done=true;" +
             "window.flutter_inappwebview.callHandler('setResponse',h);}" +
-            "function ok(h){return h&&h.indexOf('beeteam368')>=0&&h.indexOf('challenge-platform')<0;}" +
+            "function ok(h){return h&&h.indexOf('beeteam368')>=0&&!/cf-chl|cf_chl_opt|<title>\\s*Just a moment/i.test(h);}" +
             "function f(){var h=document.documentElement.outerHTML;if(ok(h)){send(h);return true;}return false;}" +
             "if(f())return;var n=0;var t=setInterval(function(){if(done||f()){clearInterval(t);return;}n++;" +
             "if(n>=40){send('NOTOK:'+document.title+' · '+document.documentElement.outerHTML.length+'자 · '+location.host);clearInterval(t);return;}" +
@@ -1184,5 +1197,27 @@ function notesFilters(key) {
             x.name = lead && parseFloat(lead[1]) === v && !/^\s*\d+(?:\.\d+)?\s*[-.,]\s*\d/.test(plain) ? plain : `${fmt(v)}. ${plain}`;
         }
         return d;
+    };
+})();
+// ── 요청 줄이기 (0.1.15, 2026-11-30 사용자 "애니야24도"): 작품 화면 3분 기억(목록은 원래 5분, 요청 간격 0.3초는 원래 있음) — 재생용 화면은 매번 새로
+(function () {
+    const ext = DefaultExtension.prototype;
+    const PAGES = new Map();
+    const get = ext.get;
+    ext.get = async function (path) {
+        if (!this._detailCache) return get.apply(this, arguments);
+        const key = this.getBaseUrl() + String(path), hit = PAGES.get(key);
+        if (hit && Date.now() - hit.at < 180000) return hit.body;
+        const body = await get.apply(this, arguments);
+        if (typeof body === "string" && body.length > 2000) {
+            PAGES.set(key, { at: Date.now(), body });
+            if (PAGES.size > 30) PAGES.delete(PAGES.keys().next().value);
+        }
+        return body;
+    };
+    const detail = ext.getDetail;
+    ext.getDetail = async function () {
+        this._detailCache = true;
+        try { return await detail.apply(this, arguments); } finally { this._detailCache = false; }
     };
 })();
