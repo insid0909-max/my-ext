@@ -1,5 +1,5 @@
 function first(n,s){const a=n?n.select(s):[];return a.length?a[0]:null}
-const mangayomiSources=[{id:1230463291,name:"티비룸",lang:"ko",baseUrl:"https://tvroom49.org",version:"1.0.47",isNsfw:!1,itemType:1,isManga:!1,},],USER_AGENT="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36",CATEGORIES=[["드라마","드라마"],["영화","영화"],["TV예능","TV예능"],["음악프로","음악프로"],["애니","애니"],["시사다큐","시사/다큐"],],text=(t,e)=>String((e?first(t,e):t)?.text||"").replace(/\s+/g," ").trim(),attr=(t,e)=>String(t?.attr(e)||"").trim();
+const mangayomiSources=[{id:1230463291,name:"티비룸",lang:"ko",baseUrl:"https://tvroom49.org",version:"1.0.48",isNsfw:!1,itemType:1,isManga:!1,},],USER_AGENT="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36",CATEGORIES=[["드라마","드라마"],["영화","영화"],["TV예능","TV예능"],["음악프로","음악프로"],["애니","애니"],["시사다큐","시사/다큐"],],text=(t,e)=>String((e?first(t,e):t)?.text||"").replace(/\s+/g," ").trim(),attr=(t,e)=>String(t?.attr(e)||"").trim();
 // 보안 확인 화면 알아보기(Cloudflare·AWS) — 이 저장소는 자동 통과하지 않고 사용자가 웹뷰로 통과하도록 안내만 함
 // 1.0.46: "challenge-platform" 만으로는 판단하지 않음 — Cloudflare 가 정상 화면에도 감시용 스크립트(/cdn-cgi/challenge-platform/scripts/…)를
 // 끼워 넣어, 웹뷰로 통과한 뒤에도 정상(HTTP 200) 목록을 보안 확인으로 잘못 봤음. 진짜 확인 화면에만 있는 chl_page·cf_chl_opt 등으로
@@ -31,7 +31,7 @@ P.site=async function(){return this.baseUrl};
 P._commonAdopt=async function(u,direct){if(!valid(u))return false;const r=await limit(this.client.get(u+'/',this.getHeaders(u+'/')),3000);if(Number(r.statusCode)!==200||!real(r.body)||/Just a moment|cf-chl|captcha/i.test(String(r.body)))return false;put('auto_domain',u);put('verified_domain',u);if(direct||(manual()&&num(u)>num(manual())))new SharedPreferences().setString('base_url',u);this._commonCache?.clear();return true};
 P._commonMoved=async function(u){if(!on())return false;this._commonStep='주소 넘김 확인';/* 1.0.35: 하루 한 번만 확인(매번 보내면 앱이 403 알림을 띄움) */if(Date.now()-Number(read('moved_at','0'))<86400000)return false;put('moved_at',Date.now());try{const c=new Client({useDartHttpClient:true,followRedirects:false,timeout:3,connectTimeout:3});const r=await limit(c.get(u+'/',this.getHeaders(u+'/')),2500),loc=Object.entries(r.headers||{}).find(([k])=>k.toLowerCase()==='location')?.[1]||'',v=/^https:\/\/[^/?#]+/i.exec(String(loc))?.[0];return [301,302,303,307,308].includes(Number(r.statusCode))&&valid(v)&&num(v)>num(u)?await this._commonAdopt(v,false):false}catch(_){return false}};
 P._commonDiscover=async function(){if(!on()||Date.now()-Number(read('discover_at','0'))<60000)return false;put('discover_at',Date.now());this._commonStep='새 주소 찾기';const work=async()=>{const attempt=async u=>{try{return valid(u)&&u!==this.baseUrl&&await this._commonAdopt(u,false)}catch(_){return false}};try{const r=await limit(this.client.get(ROOT+'domains.json',{}),1800);if(Number(r.statusCode)===200&&await attempt(JSON.parse(r.body).domains?.tvroom?.baseUrl))return true}catch(_){}if(await this._commonMoved(this.baseUrl))return true;/* 1.0.14: 공식 안내 페이지(티비룸주소.com, 2026-11-11 사용자) — 메인 tvroom.org·보조 tvroomN.org, 적힌 번호 주소 큰 것부터 → 번호 없는 메인 */try{const r=await limit(this.client.get(GUIDE,{}),2200),a=[...new Set((String(r.body).match(/https?:\/\/(?:www\.)?tvroom\d*\.org/gi)||[]).map(x=>x.toLowerCase().replace(/^http:/,'https:').replace('://www.','://')))].sort((x,y)=>num(y)-num(x));for(const u of a.filter(num).slice(0,3))if(await attempt(u))return true;for(const u of a.filter(x=>!num(x)))if(await attempt(u))return true}catch(_){}const n=num(this.baseUrl);for(let i=1;i<=3;i++)if(n&&await attempt('https://tvroom'+(n+i)+'.org'))return true;if(await attempt(S.baseUrl))return true;return await attempt('https://tvroom.org')};try{return await limit(work(),7000)}catch(_){return false}};
-P.html=async function(path){if(!this._commonHttpReady){const c=new Client({useDartHttpClient:true,followRedirects:false,timeout:8,connectTimeout:4}),alt=new Client({useDartHttpClient:true,followRedirects:false,persistentConnection:false,noProxy:true,timeout:8,connectTimeout:4});this._pageClient={get:async(u,h)=>{const pause=Math.max(0,(this._commonLastRequest||0)+300-Date.now());if(pause&&typeof setTimeout==='function')await new Promise(r=>setTimeout(r,pause));this._commonLastRequest=Date.now();let r;const h0={...(h||{})};for(const x of Object.keys(h0))if(x.toLowerCase()==='user-agent')delete h0[x];let md='0';try{md=String(new SharedPreferences().getString('tvroom_uamode','0')||'0')}catch(_){}const hs=md==='0'?[h0,h]:[h,h0];this._commonStep='사이트 '+String(u).replace(/^https?:\/\//,'').split('?')[0].slice(0,40);try{r=await c.get(u,hs[0]);if(Number(r.statusCode)===403&&/Just a moment|cf-chl|cf_chl_opt|captcha/i.test(String(r.body||'')))throw Error('웹뷰에서 사이트 인증을 직접 확인해 주세요. [보안 확인 HTTP 403]');if(Number(r.statusCode)===403){const r2=await c.get(u,hs[1]);if(Number(r2.statusCode)!==403){r=r2;try{new SharedPreferences().setString('tvroom_uamode',md==='0'?'1':'0')}catch(_){}}}}catch(_){if(/인증/.test(String(_&&_.message)))throw _;this._commonStep+=' (예비 통신)';r=await alt.get(u,h)}if(Number(r.statusCode)===451)throw Error('HTTP 451: 법적 사유로 접근이 제한되었습니다.');if(/Just a moment|cf-chl|captcha/i.test(String(r.body||'')))throw Error('웹뷰에서 사이트 인증을 직접 확인해 주세요.');return r}};this._commonHttpReady=true}const b=this.baseUrl;this._commonChecked=this._commonChecked||new Set();if(on()&&!this._commonChecked.has(b)){this._commonChecked.add(b);await this._commonMoved(b)}try{return await TVROOM_BASE_HTML.call(this,path)}catch(e){/* 1.0.17: 옛 주소가 새 주소로 넘겨 주면(tvroom46 → 47) 진짜 화면 확인 뒤 그 주소로 바꾸고 다시 */if(e&&e.moved&&valid(e.moved)&&e.moved!==this.baseUrl&&on()&&await this._commonAdopt(e.moved,!!manual()))return TVROOM_BASE_HTML.call(this,path);if(e&&e.moved)throw e;const m=String(e.message||e),status=Number(/HTTP (\d+)/.exec(m)?.[1]||0);if(/451|403|인증|WebView|captcha/i.test(m))throw e;if((!status||status>=500)&&await this._commonDiscover())return TVROOM_BASE_HTML.call(this,path);throw Error('사이트 연결 실패. 잠시 뒤 다시 시도하거나 앱 재시작·DNS·새 주소를 확인해 주세요. 검색창에 새 주소를 붙여 넣을 수 있습니다. ['+m+']')}};
+P.html=async function(path){if(!this._commonHttpReady){const c=new Client({useDartHttpClient:true,followRedirects:false,timeout:6,connectTimeout:4}),alt=new Client({useDartHttpClient:true,followRedirects:false,persistentConnection:false,noProxy:true,timeout:8,connectTimeout:4});this._pageClient={get:async(u,h)=>{const pause=Math.max(0,(this._commonLastRequest||0)+300-Date.now());if(pause&&typeof setTimeout==='function')await new Promise(r=>setTimeout(r,pause));this._commonLastRequest=Date.now();let r;const h0={...(h||{})};for(const x of Object.keys(h0))if(x.toLowerCase()==='user-agent')delete h0[x];let md='0';try{md=String(new SharedPreferences().getString('tvroom_uamode','0')||'0')}catch(_){}const hs=md==='0'?[h0,h]:[h,h0];this._commonStep='사이트 '+String(u).replace(/^https?:\/\//,'').split('?')[0].slice(0,40);try{r=await c.get(u,hs[0]);if(Number(r.statusCode)===403&&/Just a moment|cf-chl|cf_chl_opt|captcha/i.test(String(r.body||'')))throw Error('웹뷰에서 사이트 인증을 직접 확인해 주세요. [보안 확인 HTTP 403]');if(Number(r.statusCode)===403){const r2=await c.get(u,hs[1]);if(Number(r2.statusCode)!==403){r=r2;try{new SharedPreferences().setString('tvroom_uamode',md==='0'?'1':'0')}catch(_){}}}}catch(_){if(/인증/.test(String(_&&_.message)))throw _;if(/timeout|timed out/i.test(String(_&&_.message)))throw Error(AUTH_SLOW+' ['+this._commonStep+']');this._commonStep+=' (예비 통신)';r=await alt.get(u,h)}if(Number(r.statusCode)===451)throw Error('HTTP 451: 법적 사유로 접근이 제한되었습니다.');if(/Just a moment|cf-chl|captcha/i.test(String(r.body||'')))throw Error('웹뷰에서 사이트 인증을 직접 확인해 주세요.');return r}};this._commonHttpReady=true}const b=this.baseUrl;this._commonChecked=this._commonChecked||new Set();if(on()&&!this._commonChecked.has(b)){this._commonChecked.add(b);await this._commonMoved(b)}try{return await TVROOM_BASE_HTML.call(this,path)}catch(e){/* 1.0.17: 옛 주소가 새 주소로 넘겨 주면(tvroom46 → 47) 진짜 화면 확인 뒤 그 주소로 바꾸고 다시 */if(e&&e.moved&&valid(e.moved)&&e.moved!==this.baseUrl&&on()&&await this._commonAdopt(e.moved,!!manual()))return TVROOM_BASE_HTML.call(this,path);if(e&&e.moved)throw e;const m=String(e.message||e),status=Number(/HTTP (\d+)/.exec(m)?.[1]||0);if(/451|403|인증|WebView|captcha|6초 넘게/i.test(m))throw e;if((!status||status>=500)&&await this._commonDiscover())return TVROOM_BASE_HTML.call(this,path);throw Error('사이트 연결 실패. 잠시 뒤 다시 시도하거나 앱 재시작·DNS·새 주소를 확인해 주세요. 검색창에 새 주소를 붙여 넣을 수 있습니다. ['+m+']')}};
 P._refresh=async function(){if(Date.now()-Number(read('notes_at','0'))<3600000)return;try{const [a,b]=await limit(Promise.all([this.client.get(ROOT+'index.json',{}),this.client.get(ROOT+'changelog.json',{})]),2000);if(Number(a.statusCode)===200){const v=JSON.parse(a.body).find(x=>x.id===S.id)?.version;if(v)put('version',v)}if(Number(b.statusCode)===200)put('notes',JSON.stringify(JSON.parse(b.body).items?.tvroom||[]));put('notes_at',Date.now())}catch(_){}};
 for(const [name,fn] of [['getPopular',old.popular],['getLatestUpdates',old.latest]])P[name]=function(page){this._commonStep='';return limit(fn.call(this,page),29000).catch(e=>{if(/요청 시간이 길어/.test(String(e&&e.message)))throw Error('티비룸 응답이 너무 늦어 멈췄어요. 사이트가 보안 확인 중일 수 있어요 — 오른쪽 위 지구본(웹뷰)으로 한 번 열어 통과한 뒤 다시 불러오세요. [마지막 단계: '+(this._commonStep||'처음')+']');throw e})};
 P.listing=async function(path,page){const c=this._commonCache||(this._commonCache=new Map()),key=this.baseUrl+path+'|'+page,h=c.get(key);if(h&&Date.now()-h.t<300000)return JSON.parse(JSON.stringify(h.v));let r=await old.listing.call(this,path,page);if(page===1&&!String(path).startsWith('/search')&&!r.list.length&&on()){const b=await this.html('/');if(!real(b)&&await this._commonDiscover())r=await old.listing.call(this,path,page)}if(r.list.length){c.set(this.baseUrl+path+'|'+page,{t:Date.now(),v:JSON.parse(JSON.stringify(r))});if(c.size>30)c.delete(c.keys().next().value)}return r};
@@ -46,3 +46,55 @@ P.getDetail=async function(u){const d=await old.detail.call(this,u),doc=this._do
 P.cards=function(doc){const a=old.cards.call(this,doc);for(const e of a){const d=this._commonDetails?.get(e.link);if(d){e.name=d.name;if(d.imageUrl)e.imageUrl=d.imageUrl}}return a};
 P._commonHelpers={real,queries,date,number,normalise,valid};
 })(DefaultExtension.prototype);
+// ── 인증 알림 (2026-11-30, 사용자 "인증 유지 시간을 늘릴 수 없으면 빨리 알려 주기"): 인증(보안 확인) 화면을 본 때·지나간 때를 기록해
+// 필터에 "🛡 마지막 인증 HH:mm · 보통 약 N분 유지 → HH:mm쯤 다시 필요" 를 보여 줌. 유지 시간은 사이트가 정해 늘릴 수 없음.
+function authKit(get, set) {
+    const hm = (t) => { const d = new Date(Number(t) + 9 * 3600000), p = (n) => String(n).padStart(2, "0"); return p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()); };
+    const kept = () => { try { const a = JSON.parse(get("kept", "[]")); return Array.isArray(a) ? a.filter((x) => x > 0) : []; } catch (e) { return []; } };
+    return {
+        mark(need) {
+            const now = Date.now(), wait = get("wait", "") === "1";
+            if (need) {
+                if (wait) return;
+                const pass = Number(get("pass_at", "0")) || 0;
+                if (pass) { const a = kept(); a.push(Math.max(1, Math.round((now - pass) / 60000))); set("kept", JSON.stringify(a.slice(-5))); }
+                set("wait", "1"); set("need_at", String(now));
+            } else if (wait) { set("wait", "0"); set("pass_at", String(now)); }
+        },
+        line() {
+            const a = kept().sort((x, y) => x - y), med = a.length ? a[Math.floor(a.length / 2)] : 0;
+            const keep = med ? " · 보통 약 " + (med >= 120 ? Math.round(med / 60) + "시간" : med + "분") + " 유지" : "";
+            if (get("wait", "") === "1") return "🛡 인증 필요 (" + hm(get("need_at", "0")) + "부터) — 오른쪽 위 지구본(웹뷰)으로 통과한 뒤 다시" + keep;
+            const pass = Number(get("pass_at", "0")) || 0;
+            if (!pass) return "";
+            return "🛡 마지막 인증 " + hm(pass) + (med ? keep + " → " + hm(pass + med * 60000) + "쯤 다시 필요" : " · 유지 시간 재는 중");
+        },
+    };
+}
+function authInsert(list, line) {
+    if (!line || !Array.isArray(list)) return list;
+    let i = list.findIndex((f) => f && f.type_name === "HeaderFilter" && /^📝/.test(String(f.name || "")));
+    if (i < 0) i = list.findIndex((f) => f && f.type_name === "HeaderFilter" && /^📡/.test(String(f.name || "")));
+    const out = list.slice();
+    out.splice(i + 1, 0, { type_name: "HeaderFilter", name: line });
+    return out;
+}
+const AUTH_SLOW = "응답이 6초 넘게 없어요 — 사이트가 인증(보안 확인)을 기다리거나 느린 것 같아요. 오른쪽 위 지구본(웹뷰)으로 한 번 열어 확인한 뒤 다시 불러오세요.";
+(function () {
+    const ext = DefaultExtension.prototype;
+    const sp = () => new SharedPreferences();
+    const A = authKit((k, d) => { try { return String(sp().getString("tvroom_auth_" + k, d) ?? d); } catch (e) { return d; } }, (k, v) => { try { sp().setString("tvroom_auth_" + k, String(v)); } catch (e) { /* 저장 실패 */ } });
+    const html = ext.html;
+    ext.html = async function (p) {
+        try {
+            const b = await html.apply(this, arguments);
+            if (String(b || "").length > 2000) A.mark(false);
+            return b;
+        } catch (e) {
+            { const m = String((e && e.message) || e); if (!/6초 넘게/.test(m) && /보안 확인|인증/.test(m)) A.mark(true); }
+            throw e;
+        }
+    };
+    const filters = ext.getFilterList;
+    ext.getFilterList = function () { return authInsert(filters.call(this), A.line()); };
+})();
