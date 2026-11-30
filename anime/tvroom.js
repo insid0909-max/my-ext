@@ -1,5 +1,5 @@
 function first(n,s){const a=n?n.select(s):[];return a.length?a[0]:null}
-const mangayomiSources=[{id:1230463291,name:"티비룸",lang:"ko",baseUrl:"https://tvroom49.org",version:"1.0.49",isNsfw:!1,itemType:1,isManga:!1,},],USER_AGENT="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36",CATEGORIES=[["드라마","드라마"],["영화","영화"],["TV예능","TV예능"],["음악프로","음악프로"],["애니","애니"],["시사다큐","시사/다큐"],],text=(t,e)=>String((e?first(t,e):t)?.text||"").replace(/\s+/g," ").trim(),attr=(t,e)=>String(t?.attr(e)||"").trim();
+const mangayomiSources=[{id:1230463291,name:"티비룸",lang:"ko",baseUrl:"https://tvroom49.org",version:"1.0.50",isNsfw:!1,itemType:1,isManga:!1,},],USER_AGENT="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36",CATEGORIES=[["드라마","드라마"],["영화","영화"],["TV예능","TV예능"],["음악프로","음악프로"],["애니","애니"],["시사다큐","시사/다큐"],],text=(t,e)=>String((e?first(t,e):t)?.text||"").replace(/\s+/g," ").trim(),attr=(t,e)=>String(t?.attr(e)||"").trim();
 // 보안 확인 화면 알아보기(Cloudflare·AWS) — 이 저장소는 자동 통과하지 않고 사용자가 웹뷰로 통과하도록 안내만 함
 // 1.0.46: "challenge-platform" 만으로는 판단하지 않음 — Cloudflare 가 정상 화면에도 감시용 스크립트(/cdn-cgi/challenge-platform/scripts/…)를
 // 끼워 넣어, 웹뷰로 통과한 뒤에도 정상(HTTP 200) 목록을 보안 확인으로 잘못 봤음. 진짜 확인 화면에만 있는 chl_page·cf_chl_opt 등으로
@@ -116,4 +116,24 @@ const AUTH_SLOW = "응답이 6초 넘게 없어요 — 사이트가 인증(보�
     };
     const filters = ext.getFilterList;
     ext.getFilterList = function () { return authInsert(filters.call(this), A.line()); };
+})();
+// ── 요청 줄이기 (2026-11-30 사용자 "1 2 진행" — 요청이 몰리면 인증이 더 자주 뜸): 첫 화면 5분·작품 화면 3분 기억(목록은 원래 5분, 요청 간격 0.3초는 원래 있음).
+// 회차 화면(/video/작품/회차 — 재생용)은 매번 새로.
+(function () {
+    const ext = DefaultExtension.prototype;
+    const PAGES = new Map();
+    const html = ext.html;
+    ext.html = async function (p) {
+        const path = String(p || "").split("#")[0];
+        const ttl = path === "/" ? 300000 : /^\/video\/[^/?]+\/?$/.test(path) ? 180000 : 0;
+        if (!ttl) return html.apply(this, arguments);
+        const key = this.baseUrl + path, hit = PAGES.get(key);
+        if (hit && Date.now() - hit.at < ttl) return hit.body;
+        const body = await html.apply(this, arguments);
+        if (typeof body === "string" && body.length > 2000) {
+            PAGES.set(key, { at: Date.now(), body });
+            if (PAGES.size > 40) PAGES.delete(PAGES.keys().next().value);
+        }
+        return body;
+    };
 })();
