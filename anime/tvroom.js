@@ -1,5 +1,5 @@
 function first(n,s){const a=n?n.select(s):[];return a.length?a[0]:null}
-const mangayomiSources=[{id:1230463291,name:"티비룸",lang:"ko",baseUrl:"https://tvroom49.org",version:"1.0.51",isNsfw:!1,itemType:1,isManga:!1,},],USER_AGENT="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36",CATEGORIES=[["드라마","드라마"],["영화","영화"],["TV예능","TV예능"],["음악프로","음악프로"],["애니","애니"],["시사다큐","시사/다큐"],],text=(t,e)=>String((e?first(t,e):t)?.text||"").replace(/\s+/g," ").trim(),attr=(t,e)=>String(t?.attr(e)||"").trim();
+const mangayomiSources=[{id:1230463291,name:"티비룸",lang:"ko",baseUrl:"https://tvroom49.org",version:"1.0.52",isNsfw:!1,itemType:1,isManga:!1,},],USER_AGENT="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36",CATEGORIES=[["드라마","드라마"],["영화","영화"],["TV예능","TV예능"],["음악프로","음악프로"],["애니","애니"],["시사다큐","시사/다큐"],],text=(t,e)=>String((e?first(t,e):t)?.text||"").replace(/\s+/g," ").trim(),attr=(t,e)=>String(t?.attr(e)||"").trim();
 // 보안 확인 화면 알아보기(Cloudflare·AWS) — 이 저장소는 자동 통과하지 않고 사용자가 웹뷰로 통과하도록 안내만 함
 // 1.0.46: "challenge-platform" 만으로는 판단하지 않음 — Cloudflare 가 정상 화면에도 감시용 스크립트(/cdn-cgi/challenge-platform/scripts/…)를
 // 끼워 넣어, 웹뷰로 통과한 뒤에도 정상(HTTP 200) 목록을 보안 확인으로 잘못 봤음. 진짜 확인 화면에만 있는 chl_page·cf_chl_opt 등으로
@@ -210,3 +210,57 @@ const AUTH_SLOW = "응답이 6초 넘게 없어요 — 사이트가 인증(보�
         };
     }
 })("tvroom_");
+// ── 웹뷰의 진짜 브라우저 표시 (2026-11-30 사용자 "1 3 진행" — 인증 유효 시간을 끝까지 쓰기): 보안 확인 통과 쿠키는 웹뷰의 브라우저 표시(User-Agent)에 묶임.
+// 확장 코드에 박힌 가짜 표시(Pixel 7 크롬 등)로 보내면 그 요청은 인증이 안 맞음 → 숨은 웹뷰에서 navigator.userAgent 를 한 번 읽어(1주일마다 다시) 저장하고,
+// 표지·고정 표시 모드 등 표시를 넣는 모든 곳에 그 값을 씀(애니요미 WebUa 와 같은 생각). 못 읽으면 예전 값 그대로.
+var WEB_UA_CACHE = null;
+function webUa() {
+    if (WEB_UA_CACHE === null) {
+        WEB_UA_CACHE = "";
+        try { WEB_UA_CACHE = String(new SharedPreferences().getString("webview_ua", "") || ""); } catch (e) { WEB_UA_CACHE = ""; }
+    }
+    return WEB_UA_CACHE;
+}
+function uaFix(h) {
+    const ua = webUa();
+    if (!ua || !h || typeof h !== "object") return h;
+    const out = {};
+    for (const k in h) out[k] = k.toLowerCase() === "user-agent" ? ua : h[k];
+    return out;
+}
+async function webUaLearn() {
+    if (typeof evaluateJavascriptViaWebview !== "function") return;
+    let sp;
+    try { sp = new SharedPreferences(); } catch (e) { return; }
+    if (webUa() && Date.now() - (Number(sp.getString("webview_ua_at", "0")) || 0) < 7 * 86400000) return;
+    if (Date.now() - (Number(sp.getString("webview_ua_try", "0")) || 0) < 3600000) return;
+    sp.setString("webview_ua_try", String(Date.now()));
+    try {
+        const r = await Promise.race([
+            evaluateJavascriptViaWebview("https://raw.githubusercontent.com/insid0909-max/aniyomi-extensions/master/domains.json", {}, ["window.flutter_inappwebview.callHandler('setResponse','UA:'+navigator.userAgent);"], 5),
+            new Promise((ok) => setTimeout(() => ok(null), 5500)),
+        ]);
+        const s = String(r || "");
+        if (s.startsWith("UA:") && /^Mozilla\/5\.0 /.test(s.slice(3)) && s.length < 400) {
+            WEB_UA_CACHE = s.slice(3);
+            sp.setString("webview_ua", WEB_UA_CACHE);
+            sp.setString("webview_ua_at", String(Date.now()));
+        }
+    } catch (e) { /* 다음에 다시 */ }
+}
+(function () {
+    const ext = DefaultExtension.prototype;
+    for (const name of ["getHeaders", "headers"]) {
+        const fn = ext[name];
+        if (typeof fn !== "function") continue;
+        ext[name] = function () { return uaFix(fn.apply(this, arguments)); };
+    }
+    for (const name of ["getPopular", "getLatestUpdates"]) {
+        const fn = ext[name];
+        if (typeof fn !== "function") continue;
+        ext[name] = async function (page) {
+            if (Number(page) === 1) { try { await webUaLearn(); } catch (e) { /* 목록은 그대로 */ } }
+            return fn.apply(this, arguments);
+        };
+    }
+})();
