@@ -1,5 +1,5 @@
 function first(n,s){const a=n?n.select(s):[];return a.length?a[0]:null}
-const mangayomiSources=[{id:1230463291,name:"티비룸",lang:"ko",baseUrl:"https://tvroom49.org",version:"1.0.48",isNsfw:!1,itemType:1,isManga:!1,},],USER_AGENT="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36",CATEGORIES=[["드라마","드라마"],["영화","영화"],["TV예능","TV예능"],["음악프로","음악프로"],["애니","애니"],["시사다큐","시사/다큐"],],text=(t,e)=>String((e?first(t,e):t)?.text||"").replace(/\s+/g," ").trim(),attr=(t,e)=>String(t?.attr(e)||"").trim();
+const mangayomiSources=[{id:1230463291,name:"티비룸",lang:"ko",baseUrl:"https://tvroom49.org",version:"1.0.49",isNsfw:!1,itemType:1,isManga:!1,},],USER_AGENT="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36",CATEGORIES=[["드라마","드라마"],["영화","영화"],["TV예능","TV예능"],["음악프로","음악프로"],["애니","애니"],["시사다큐","시사/다큐"],],text=(t,e)=>String((e?first(t,e):t)?.text||"").replace(/\s+/g," ").trim(),attr=(t,e)=>String(t?.attr(e)||"").trim();
 // 보안 확인 화면 알아보기(Cloudflare·AWS) — 이 저장소는 자동 통과하지 않고 사용자가 웹뷰로 통과하도록 안내만 함
 // 1.0.46: "challenge-platform" 만으로는 판단하지 않음 — Cloudflare 가 정상 화면에도 감시용 스크립트(/cdn-cgi/challenge-platform/scripts/…)를
 // 끼워 넣어, 웹뷰로 통과한 뒤에도 정상(HTTP 200) 목록을 보안 확인으로 잘못 봤음. 진짜 확인 화면에만 있는 chl_page·cf_chl_opt 등으로
@@ -85,12 +85,31 @@ const AUTH_SLOW = "응답이 6초 넘게 없어요 — 사이트가 인증(보�
     const sp = () => new SharedPreferences();
     const A = authKit((k, d) => { try { return String(sp().getString("tvroom_auth_" + k, d) ?? d); } catch (e) { return d; } }, (k, v) => { try { sp().setString("tvroom_auth_" + k, String(v)); } catch (e) { /* 저장 실패 */ } });
     const html = ext.html;
+    // 1.0.49 (사용자 허락 2026-11-30 "2 진행"): 인증 화면이면 숨은 웹뷰로 딱 한 번·6초만 열어 봄 — Cloudflare 가 체크칸 없이 저절로 넘겨 주면 그대로 목록,
+    // 체크칸이 나오면(확장이 누르지 않음) 바로 지구본 안내. 같은 인증이 이어지는 10분 동안은 다시 시도하지 않음.
+    const tryWeb = async (url) => {
+        if (typeof evaluateJavascriptViaWebview !== "function") return "";
+        const script = "(function(){var done=false;function send(h){if(done)return;done=true;window.flutter_inappwebview.callHandler('setResponse',h);}" +
+            "function ok(){var h=document.documentElement.outerHTML;if(h.length>2000&&/episode-list|detail-pic|v-item/.test(h)&&!/cf-chl|cf_chl_opt|Just a moment/i.test(h)){send(h);return true;}return false;}" +
+            "if(ok())return;var t=setInterval(function(){if(done||ok())clearInterval(t);},300);})();";
+        try {
+            const w = await Promise.race([evaluateJavascriptViaWebview(url, {}, [script], 6), new Promise((ok) => setTimeout(() => ok(null), 6500))]);
+            const h = w == null ? "" : String(w);
+            return h.length > 2000 && /episode-list|detail-pic|v-item/.test(h) && !/cf-chl|cf_chl_opt|Just a moment/i.test(h) ? h : "";
+        } catch (e) { return ""; }
+    };
     ext.html = async function (p) {
         try {
             const b = await html.apply(this, arguments);
             if (String(b || "").length > 2000) A.mark(false);
             return b;
         } catch (e) {
+            const m0 = String((e && e.message) || e);
+            if (/보안 확인 HTTP|인증을 직접/.test(m0) && Date.now() - (Number(sp().getString("tvroom_auth_tried_at", "0")) || 0) > 600000) {
+                try { sp().setString("tvroom_auth_tried_at", String(Date.now())); } catch (x) { /* 저장 실패 */ }
+                const w = await tryWeb(this.baseUrl + this.encode(String(p)));
+                if (w) { A.mark(false); return w; }
+            }
             { const m = String((e && e.message) || e); if (!/6초 넘게/.test(m) && /보안 확인|인증/.test(m)) A.mark(true); }
             throw e;
         }
