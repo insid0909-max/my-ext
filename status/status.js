@@ -11,7 +11,6 @@ const RAW = "https://raw.githubusercontent.com/insid0909-max/";
 const ANIME = [
     { key: "tvchak", name: "티비착", js: "tvchak.js", kt: true, abroad: true },
     { key: "hoohootv", name: "후후티비", js: "hoohootv.js", kt: true, abroad: true },
-    { key: "zzapflix", dkey: "zzap", name: "짭플릭스", js: "zzapflix.js", abroad: true },
     { key: "tvwiki", name: "티비위키", js: "tvwiki.js", kt: true, abroad: true },
     { key: "kotbc", name: "코티비씨", js: "kotbc.js", abroad: true },
     { key: "anilife", name: "애니라이프", js: "anilife.js", kt: true, abroad: true },
