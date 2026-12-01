@@ -8,7 +8,7 @@ const mangayomiSources = [{
     "itemType": 1,
     "isNsfw": true,
     "hasCloudflare": false,
-    "version": "0.0.3",
+    "version": "0.0.4",
     "dateFormat": "",
     "dateFormatLocale": "",
     "pkgPath": "anime/xvideos.js"
@@ -369,7 +369,18 @@ class DefaultExtension extends MProvider {
     }
 
     async listPage(kind, page) {
-        const { list, hasNext } = this.parseList(await this.get(this.listUrl(kind, page)));
+        const url = this.listUrl(kind, page);
+        let html;
+        try { html = await this.get(url); }
+        catch (e) {
+            // 0.0.4: 달이 바뀐 직후엔 이번 달 인기(/best/yyyy-mm)가 아직 없어 사이트가 500 → 같은 쪽의 지난달 인기로
+            const m = /\/best\/(\d{4})-(\d{2})/.exec(url);
+            if (!m) throw e;
+            let y = +m[1], mo = +m[2] - 1;
+            if (mo === 0) { y--; mo = 12; }
+            html = await this.get(url.replace(m[0], "/best/" + y + "-" + String(mo).padStart(2, "0")));
+        }
+        const { list, hasNext } = this.parseList(html);
         // 이번 달 인기는 다음 쪽 링크가 없어서 꽉 찬 쪽이면 다음 쪽 있음
         const more = hasNext || (KINDS[kind][1] === "/best" && list.length >= 20);
         return { list, hasNextPage: list.length > 0 && more };

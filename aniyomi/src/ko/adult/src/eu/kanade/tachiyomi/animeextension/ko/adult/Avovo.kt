@@ -717,8 +717,13 @@ class Avovo : AnimeHttpSource(), ConfigurableAnimeSource {
 
         // 분류: 0 = 전체(검색은 모든 게시판, 목록은 모자이크제거)
         private val CATS = listOf(
-            "전체" to "", "일본 유모야동" to "jav", "일본 아마추어야동" to "javmgs", "일본 노모야동" to "javu",
-            "일본 FC2야동" to "javfc2", "모자이크제거야동" to "javremove", "일본 유출야동" to "javleak",
+            "전체" to "",
+            "일본 유모야동" to "jav",
+            "일본 아마추어야동" to "javmgs",
+            "일본 노모야동" to "javu",
+            "일본 FC2야동" to "javfc2",
+            "모자이크제거야동" to "javremove",
+            "일본 유출야동" to "javleak",
         )
         private val ORDERS = listOf("최신순" to "date", "조회순" to "views", "추천순" to "likes", "댓글순" to "comments")
         private val PREF_SORT = mapOf("date" to "latest", "views" to "views", "likes" to "likes", "comments" to "comments")
