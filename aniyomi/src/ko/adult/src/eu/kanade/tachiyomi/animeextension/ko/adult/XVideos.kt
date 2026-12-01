@@ -56,7 +56,22 @@ class XVideos : AnimeHttpSource(), ConfigurableAnimeSource {
 
     override val client: OkHttpClient = network.client.newBuilder()
         .apply { interceptors().add(0, FriendlyNet) }
+        .addInterceptor { chain -> bestFallback(chain) }
         .build()
+
+    // 달이 바뀐 직후엔 이번 달 인기(/best/yyyy-MM)가 아직 없어 사이트가 500 → 같은 쪽의 지난달 인기로 다시 받음
+    private fun bestFallback(chain: okhttp3.Interceptor.Chain): Response {
+        val req = chain.request()
+        val res = chain.proceed(req)
+        val m = BEST_PATH.find(req.url.encodedPath) ?: return res
+        if (res.code < 400) return res
+        var y = m.groupValues[1].toInt()
+        var mo = m.groupValues[2].toInt() - 1
+        if (mo == 0) { y--; mo = 12 }
+        val prev = req.url.encodedPath.replaceFirst(m.value, "/best/$y-${mo.toString().padStart(2, '0')}")
+        res.close()
+        return chain.proceed(req.newBuilder().url(req.url.newBuilder().encodedPath(prev).build()).build())
+    }
 
     override fun headersBuilder(): Headers.Builder = super.headersBuilder()
         .set("Referer", "$baseUrl/")
@@ -346,6 +361,7 @@ class XVideos : AnimeHttpSource(), ConfigurableAnimeSource {
         private val TITLE_YEAR = Regex("""\(\d{4}\)$""")
         private val KST = TimeZone.getTimeZone("Asia/Seoul")
         private val YMD_FMT = SimpleDateFormat("yyyy.MM.dd", Locale.KOREA).apply { timeZone = KST }
+        private val BEST_PATH = Regex("""^/best/(\d{4})-(\d{2})""")
         private val YM_FMT = SimpleDateFormat("yyyy-MM", Locale.US).apply { timeZone = KST }
         private val ISO_FMT = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }
 
