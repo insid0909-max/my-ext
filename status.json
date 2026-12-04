@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T11:52:42.555Z",
+ "generatedAt": "2026-12-04T13:52:37.819Z",
  "runs": {
   "anime": "2026-12-04T11:40:34.172Z",
   "webtoon": "2026-12-04T11:40:48.207Z"
@@ -107,7 +107,7 @@
      "addr": "anilife01.tv",
      "link": "https://anilife01.tv",
      "state": "ok",
-     "checkedAt": "2026-12-04T11:52:41.109Z",
+     "checkedAt": "2026-12-04T13:52:35.537Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.30",
@@ -155,7 +155,7 @@
      "addr": "a101.aniweek.com",
      "link": "https://a101.aniweek.com",
      "state": "ok",
-     "checkedAt": "2026-12-04T11:52:41.196Z",
+     "checkedAt": "2026-12-04T13:52:35.646Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.6",
@@ -199,7 +199,7 @@
      "addr": "www.aniya24.com",
      "link": "https://www.aniya24.com",
      "state": "ok",
-     "checkedAt": "2026-12-04T11:52:41.257Z",
+     "checkedAt": "2026-12-04T13:52:35.780Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "",
@@ -236,8 +236,8 @@
     {
      "key": "livesports2",
      "name": "실시간스포츠2",
-     "addr": "www.tongtv.net",
-     "link": "https://www.tongtv.net",
+     "addr": "www.tongtv01.net",
+     "link": "https://www.tongtv01.net",
      "state": "ok",
      "checkedAt": "2026-12-04T11:40:31.054Z",
      "msg": "목록 6개",
@@ -247,10 +247,10 @@
      "source": "",
      "indirect": false,
      "phone": null,
-     "addrSince": "2026-11-03",
+     "addrSince": "2026-12-04",
      "note": {
-      "d": "2026-12-01",
-      "t": "망가요미 0.1.24: 개발자 확인용 — 목록·작품·재생이 3초를 넘기면 단계별 시간(사이트·주소 확인·웹뷰)을 기록해 느린 곳을 찾음(화면은 그대로)"
+      "d": "2026-12-04",
+      "t": "기본 주소 www.tongtv01.net 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
      }
     },
     {
@@ -385,7 +385,7 @@
      "addr": "mtoon178.asia",
      "link": "https://mtoon178.asia",
      "state": "ok",
-     "checkedAt": "2026-12-04T11:52:41.350Z",
+     "checkedAt": "2026-12-04T13:52:36.044Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.59",
@@ -425,7 +425,7 @@
      "addr": "newxtoon5.com",
      "link": "https://newxtoon5.com",
      "state": "ok",
-     "checkedAt": "2026-12-04T11:52:41.597Z",
+     "checkedAt": "2026-12-04T13:52:36.526Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.3.87",
@@ -445,7 +445,7 @@
      "addr": "comic.naver.com",
      "link": "https://comic.naver.com",
      "state": "ok",
-     "checkedAt": "2026-12-04T11:52:41.998Z",
+     "checkedAt": "2026-12-04T13:52:37.345Z",
      "msg": "서버 응답 (HTTP 302)",
      "since": "",
      "js": "0.1.38",
@@ -485,7 +485,7 @@
      "addr": "sbxh9.com",
      "link": "https://sbxh9.com",
      "state": "ok",
-     "checkedAt": "2026-12-04T11:52:42.455Z",
+     "checkedAt": "2026-12-04T13:52:37.737Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.13",
@@ -505,7 +505,7 @@
      "addr": "mangadex.org",
      "link": "https://mangadex.org",
      "state": "ok",
-     "checkedAt": "2026-12-04T11:52:42.555Z",
+     "checkedAt": "2026-12-04T13:52:37.819Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.4",
