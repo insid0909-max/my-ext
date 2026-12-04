@@ -11,7 +11,7 @@ const RAW = "https://raw.githubusercontent.com/insid0909-max/";
 const ANIME = [
     { key: "tvchak", name: "티비착", js: "tvchak.js", kt: true, abroad: true },
     { key: "hoohootv", name: "후후티비", js: "hoohootv.js", kt: true, abroad: true },
-    { key: "tvwiki", name: "티비위키", js: "tvwiki.js", kt: true, abroad: true },
+    { key: "tvwiki", name: "티비위키", js: "tvwiki.js", kt: true },
     { key: "kotbc", name: "코티비씨", js: "kotbc.js", abroad: true },
     { key: "anilife", name: "애니라이프", js: "anilife.js", kt: true, abroad: true },
     { key: "ohli24", name: "애니24", js: "ohli24.js", kt: true, addr: "a101.ohli24.net", abroad: true },
@@ -126,14 +126,27 @@ async function rows(sites, src) {
         const listedAt = (((src.domains || {}).domains || {})[s.dkey || s.key] || {}).updated || "";
         const addr = host(listed || st.origin) || s.addr || "—";
         let check;
+        // 휴대폰 주소 감시(진단 서버 /s, 3일 안): 휴대폰 앱이 실제로 받은 첫 화면 — 해외에서 막힌 사이트는 간접 확인보다 이게 정확함 (2026-12-04)
+        const ph = (src.phone || {})[s.dkey || s.key];
+        const phAt = ph && Number(ph.t) && Date.now() - Number(ph.t) < 3 * 86400000 ? new Date(Number(ph.t)).toISOString() : "";
+        const phSec = phAt && !ph.ok && (ph.challenge || Number(ph.s) === 202);
+        const phMsg = !phAt ? "" : ph.ok ? "진짜 화면 받음" : phSec ? "보안 확인 화면(사이트는 살아 있음)" : ph.e ? `못 받음 ${short(ph.e, 30)}` : `HTTP ${ph.s} · 진짜 화면 아님`;
+        if (phAt && (ph.ok || phSec)) {
+            check = `✅ 정상 (휴대폰 확인 ${kst(phAt)}) · ${phMsg}`;
+            st.ok = true;
+            st.msg = `휴대폰 확인 · ${phMsg}`;
+            st.checkedAt = phAt;
+        }
         // 해외 차단 사이트와 매일 점검 목록에 없는 확장은 서버가 답하는지로 간접 확인
-        const k = (s.abroad || (st.ok === undefined && st.domain !== "dead")) && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(addr) ? await knock(addr) : null;
+        const k = check ? null : (s.abroad || (st.ok === undefined && st.domain !== "dead")) && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(addr) ? await knock(addr) : null;
         if (k) {
-            check = k.ok ? `✅ 정상 (간접 확인) · ${k.msg}` : `❌ 문제 (간접 확인) · ${k.msg}`;
+            check = (k.ok ? `✅ 정상 (간접 확인) · ${k.msg}` : `❌ 문제 (간접 확인) · ${k.msg}`) + (phAt ? ` · 휴대폰 ${kst(phAt)}: ${phMsg}` : "");
             if (!k.ok) bad++;
             st.ok = k.ok;
             st.msg = k.msg;
             st.checkedAt = new Date().toISOString();
+        } else if (check) {
+            // 휴대폰 확인으로 이미 정함
         } else if (st.domain === "dead" && !s.abroad) {
             check = `❌ 주소 끊김 (${kst(st.domainSince)}부터)`;
             bad++;
@@ -149,6 +162,7 @@ async function rows(sites, src) {
         out.push(`| ${cell(s.name)} | ${cell(addr)} | ${cell(check)} | ${cell(ver)} | ${cell(last)} |`);
         const state = check.startsWith("❌") ? "bad" : check.startsWith("✅") ? "ok" : s.abroad ? "abroad" : "none";
         const indirect = !!k;
+        const phone = phAt ? { at: phAt, ok: !!(ph.ok || phSec), msg: phMsg } : null;
         items.push({
             key: s.key,
             name: s.name,
@@ -162,6 +176,7 @@ async function rows(sites, src) {
             kt: !!s.kt,
             source: sourceOf(s.key, src.config),
             indirect,
+            phone,
             addrSince: (st.domain === "alive" && st.domainSince) || listedAt,
             note: note ? { d: note.d, t: cell(String(note.t).replace(/^(망가요미|애니요미):\s*/, "")) } : null,
         });
@@ -200,7 +215,16 @@ function runLine(label, state) {
         getJson(W + "gh-pages/mangayomi/novel_index.json"),
         getJson(W + "main/monitor/config.json"),
     ]);
-    const anime = await rows(ANIME, { status: aStatus, domains: read("domains.json"), changelog: read("changelog.json"), index: read("mangayomi/anime_index.json"), config: read("mangayomi/tools/monitor/config.json") });
+    // 휴대폰 주소 감시 요약: 진단 서버 주소는 애니 저장소 확장 코드(DIAG_URL)에만 있음 → 거기서 읽음
+    let phone = {};
+    try {
+        const dir = path.join(root, "mangayomi/javascript/anime/src/ko");
+        const wurl = fs.readdirSync(dir).map((f) => (/DIAG_URL\s*=\s*"([^"]+)"/.exec(fs.readFileSync(path.join(dir, f), "utf8")) || [])[1]).find(Boolean);
+        if (wurl) phone = ((await getJson(wurl + "/s")) || {}).sites || {};
+    } catch (e) {
+        phone = {};
+    }
+    const anime = await rows(ANIME, { phone, status: aStatus, domains: read("domains.json"), changelog: read("changelog.json"), index: read("mangayomi/anime_index.json"), config: read("mangayomi/tools/monitor/config.json") });
     // 야툰처럼 애니 저장소 만화 목록(manga_index.json)에 있는 웹툰 확장은 애니 저장소의 목록·업데이트 내역도 봄 (2026-11-29)
     const aLog = read("changelog.json") || {};
     const wLog2 = Object.assign({}, wLog || {}, { items: Object.assign({}, (aLog.items || {}), ((wLog || {}).items || {})) });
@@ -214,6 +238,7 @@ ${bad ? `**❌ 문제 ${bad}곳** — 아래 ❌ 줄을 확인하세요.` : "**�
 - 만든 시각: ${kst(new Date().toISOString())} (30분마다 확인, 내용이 바뀔 때만 새로 씀)
 ${runLine("애니", aState)}
 ${runLine("웹툰", wState)}
+- "휴대폰 확인"은 휴대폰 앱이 매일 아침 실제로 받아 본 첫 화면(3일 안 결과)이에요. 보안 확인 화면이 와도 사이트는 살아 있는 것이라 정상으로 봐요.
 - "간접 확인"은 해외(GitHub)에서 막혀 목록은 못 여는 사이트를 30분마다 두드려 서버가 답하는지(차단 403·넘겨 줌·열림)로 본 결과예요. 답이 없거나 서버 오류면 ❌. 휴대폰에서 안 되면 필터 맨 위 📡·🔎 줄을 찍어 보내 주세요.
 
 ## 애니·드라마·스포츠
