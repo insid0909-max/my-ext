@@ -103,6 +103,9 @@ class Javtiful : AnimeHttpSource(), ConfigurableAnimeSource {
     // 쇼츠 다음 묶음 표: 쪽 번호 → cursor
     private val shortCursors = ConcurrentHashMap<Int, String>()
 
+    // 이번에 보여 준 쇼츠 주소 (새 묶음으로 이어 받을 때 겹치는 것 빼기, 첫 쪽에서 비움)
+    private val shortSeen = ConcurrentHashMap.newKeySet<String>()
+
     private fun shortsRequest(page: Int): Request {
         val cursor = if (page > 1) shortCursors[page] ?: prefs()?.getString("short_cur_$page", null) else null
         if (cursor.isNullOrEmpty()) return GET("$baseUrl/ko/shorts#p=1", h())
@@ -239,9 +242,14 @@ class Javtiful : AnimeHttpSource(), ConfigurableAnimeSource {
         val body = response.body.string()
         val data: JSONObject = if (response.request.url.encodedPath.endsWith("/feed")) {
             val o = runCatching { JSONObject(body) }.getOrNull() ?: JSONObject()
-            // 표가 오래됐으면(409 feed expired) 여기서 끝 — 쇼츠를 다시 열면 처음부터
-            if (!o.optBoolean("success")) return AnimesPage(emptyList(), false)
-            o
+            when {
+                o.optBoolean("success") -> o
+                // 묶음이 만료됨(쿠키 수명 2시간) → 끝내지 말고 새 묶음을 받아 이어 감
+                response.code == 409 -> client.newCall(GET("$baseUrl/ko/shorts#p=$page", h())).execute().use { r ->
+                    feedOf(r.body.string()) ?: throw Exception("쇼츠 목록을 못 읽었어요 [화면에 feed 자료 없음 · HTTP ${r.code}]")
+                }
+                else -> throw Exception("쇼츠 목록을 못 받았어요 [HTTP ${response.code} · ${o.optString("message").take(50)}]")
+            }
         } else {
             feedOf(body) ?: throw Exception("쇼츠 목록을 못 읽었어요 [화면에 feed 자료 없음 · HTTP ${response.code}]")
         }
@@ -261,7 +269,12 @@ class Javtiful : AnimeHttpSource(), ConfigurableAnimeSource {
             shortCursors[page + 1] = next
             prefs()?.edit()?.putString("short_cur_${page + 1}", next)?.apply()
         }
-        return AnimesPage(list, next.isNotEmpty() && list.isNotEmpty())
+        if (page <= 1) shortSeen.clear()
+        // 새 묶음으로 이어 받은 경우 이미 보인 것은 뺌 (전부 겹치면 그대로)
+        val fresh = list.filter { it.url !in shortSeen }
+        val shown = if (page > 1 && fresh.isNotEmpty()) fresh else list
+        shown.forEach { shortSeen.add(it.url) }
+        return AnimesPage(shown, next.isNotEmpty() && shown.isNotEmpty())
     }
 
     // ================= 작품 정보 =================

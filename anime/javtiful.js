@@ -8,7 +8,7 @@ const mangayomiSources = [{
     "itemType": 1,
     "isNsfw": true,
     "hasCloudflare": false,
-    "version": "0.0.4",
+    "version": "0.0.5",
     "dateFormat": "",
     "dateFormatLocale": "",
     "pkgPath": "anime/javtiful.js"
@@ -113,6 +113,8 @@ function jsonAt(s, at) {
 
 // 쇼츠 다음 묶음 표(cursor): 쪽 번호 → 표 (앱이 확장을 새로 띄울 수 있어 설정에도 둠)
 const SHORT_CURSORS = {};
+// 이번에 보여 준 쇼츠 uid (새 묶음으로 이어 받을 때 겹치는 것 빼기, 첫 쪽에서 비움)
+let SHORT_SEEN = {};
 
 function decode(s) {
     return String(s || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
@@ -498,6 +500,7 @@ class DefaultExtension extends MProvider {
         let items = [];
         let next = "";
         let nextCookie = cookie || "";
+        let renewed = false;
         if (cursor) {
             await siteWait();
             const res = await this.client.get(`${this.getBaseUrl()}/ko/shorts/feed?cursor=${encodeURIComponent(cursor)}&exclude=&hashtag=`, Object.assign({
@@ -510,14 +513,17 @@ class DefaultExtension extends MProvider {
             } catch (e) {
                 data = {};
             }
-            if (!data.success) {
-                // 표가 오래됐으면(409) 처음 묶음부터 다시
-                if (res.statusCode === 409) return { list: [], hasNextPage: false };
+            if (data.success) {
+                items = data.items || [];
+                next = data.cursor || "";
+            } else if (res.statusCode === 409) {
+                // 묶음이 만료됨(쿠키 수명 2시간·쿠키 안 실림) → 끝내지 말고 새 묶음을 받아 이어 감
+                renewed = true;
+            } else {
                 throw new Error(`쇼츠 목록을 못 받았어요 [HTTP ${res.statusCode} · ${String(data.message || "").substring(0, 50)}]`);
             }
-            items = data.items || [];
-            next = data.cursor || "";
-        } else {
+        }
+        if (!cursor || renewed) {
             await siteWait();
             const res = await this.client.get(`${this.getBaseUrl()}/ko/shorts`, { "Referer": `${this.getBaseUrl()}/` });
             if (res.statusCode >= 400) throw new Error(`쇼츠 목록을 못 받았어요 [HTTP ${res.statusCode}]`);
@@ -538,7 +544,12 @@ class DefaultExtension extends MProvider {
                 // 메모리에만
             }
         }
-        const list = this.shortCards(items);
+        if (page <= 1) SHORT_SEEN = {};
+        const all = this.shortCards(items);
+        // 새 묶음으로 이어 받은 경우 이미 보인 것은 뺌 (전부 겹치면 그대로)
+        const fresh = all.filter((o) => !SHORT_SEEN[o.link]);
+        const list = page > 1 && fresh.length ? fresh : all;
+        for (const o of list) SHORT_SEEN[o.link] = 1;
         return { list, hasNextPage: !!next && list.length > 0 };
     }
 
