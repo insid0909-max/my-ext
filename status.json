@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T16:52:41.591Z",
+ "generatedAt": "2026-12-06T21:22:38.973Z",
  "runs": {
   "anime": "2026-12-06T04:18:52.102Z",
   "webtoon": "2026-12-06T04:18:26.499Z"
@@ -39,7 +39,7 @@
      "addr": "pf.hoohootv483.xyz",
      "link": "https://pf.hoohootv483.xyz",
      "state": "ok",
-     "checkedAt": "2026-12-06T16:52:36.159Z",
+     "checkedAt": "2026-12-06T21:22:32.991Z",
      "msg": "서버 응답 · 넘겨 줌 → hoohootv483.xyz",
      "since": "",
      "js": "0.2.29",
@@ -80,8 +80,8 @@
     {
      "key": "kotbc",
      "name": "코티비씨",
-     "addr": "k11.kotbc2.com",
-     "link": "https://k11.kotbc2.com",
+     "addr": "k12.kotbc2.com",
+     "link": "https://k12.kotbc2.com",
      "state": "ok",
      "checkedAt": "2026-12-05T03:18:17.253Z",
      "msg": "휴대폰 확인 · 진짜 화면 받음",
@@ -95,10 +95,10 @@
       "ok": true,
       "msg": "진짜 화면 받음"
      },
-     "addrSince": "2026-12-03",
+     "addrSince": "2026-12-07",
      "note": {
-      "d": "2026-12-06",
-      "t": "애니요미 TVroom 8818: 필터 맨 위 📝 업데이트 내역을 최근 3개까지 보여 줌 · 애니요미 전용 내역 페이지(애니요미업데이트내역.md)"
+      "d": "2026-12-07",
+      "t": "기본 주소 k12.kotbc2.com 로 자동 변경 (안내 페이지, 30분 확인)"
      }
     },
     {
@@ -131,7 +131,7 @@
      "addr": "a101.ohli24.net",
      "link": "https://a101.ohli24.net",
      "state": "ok",
-     "checkedAt": "2026-12-06T16:52:36.229Z",
+     "checkedAt": "2026-12-06T21:22:33.037Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.31",
@@ -151,7 +151,7 @@
      "addr": "a101.aniweek.com",
      "link": "https://a101.aniweek.com",
      "state": "ok",
-     "checkedAt": "2026-12-06T16:52:36.278Z",
+     "checkedAt": "2026-12-06T21:22:33.112Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.7",
@@ -195,7 +195,7 @@
      "addr": "www.aniya24.com",
      "link": "https://www.aniya24.com",
      "state": "ok",
-     "checkedAt": "2026-12-06T16:52:36.357Z",
+     "checkedAt": "2026-12-06T21:22:33.178Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "",
@@ -381,7 +381,7 @@
      "addr": "mtoon178.asia",
      "link": "https://mtoon178.asia",
      "state": "ok",
-     "checkedAt": "2026-12-06T16:52:36.554Z",
+     "checkedAt": "2026-12-06T21:22:33.290Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.59",
@@ -421,7 +421,7 @@
      "addr": "newxtoon5.com",
      "link": "https://newxtoon5.com",
      "state": "ok",
-     "checkedAt": "2026-12-06T16:52:36.823Z",
+     "checkedAt": "2026-12-06T21:22:33.579Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.3.87",
@@ -441,7 +441,7 @@
      "addr": "comic.naver.com",
      "link": "https://comic.naver.com",
      "state": "ok",
-     "checkedAt": "2026-12-06T16:52:37.389Z",
+     "checkedAt": "2026-12-06T21:22:34.482Z",
      "msg": "서버 응답 (HTTP 302)",
      "since": "",
      "js": "0.1.38",
@@ -481,7 +481,7 @@
      "addr": "sbxh9.com",
      "link": "https://sbxh9.com",
      "state": "bad",
-     "checkedAt": "2026-12-06T16:52:41.530Z",
+     "checkedAt": "2026-12-06T21:22:38.735Z",
      "msg": "응답 없음 (ENOTFOUND)",
      "since": "",
      "js": "0.1.13",
@@ -501,7 +501,7 @@
      "addr": "mangadex.org",
      "link": "https://mangadex.org",
      "state": "ok",
-     "checkedAt": "2026-12-06T16:52:41.591Z",
+     "checkedAt": "2026-12-06T21:22:38.972Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.4",
