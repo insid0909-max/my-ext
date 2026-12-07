@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T01:22:36.321Z",
+ "generatedAt": "2026-12-07T02:52:35.299Z",
  "runs": {
   "anime": "2026-12-07T00:37:51.603Z",
   "webtoon": "2026-12-07T00:38:20.987Z"
@@ -39,7 +39,7 @@
      "addr": "pu.hoohootv483.xyz",
      "link": "https://pu.hoohootv483.xyz",
      "state": "ok",
-     "checkedAt": "2026-12-07T01:22:34.648Z",
+     "checkedAt": "2026-12-07T02:52:33.533Z",
      "msg": "서버 응답 · 넘겨 줌 → hoohootv483.xyz",
      "since": "",
      "js": "0.2.29",
@@ -131,7 +131,7 @@
      "addr": "a101.ohli24.net",
      "link": "https://a101.ohli24.net",
      "state": "ok",
-     "checkedAt": "2026-12-07T01:22:34.733Z",
+     "checkedAt": "2026-12-07T02:52:33.624Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.31",
@@ -151,7 +151,7 @@
      "addr": "a101.aniweek.com",
      "link": "https://a101.aniweek.com",
      "state": "ok",
-     "checkedAt": "2026-12-07T01:22:34.818Z",
+     "checkedAt": "2026-12-07T02:52:33.716Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.7",
@@ -195,7 +195,7 @@
      "addr": "www.aniya24.com",
      "link": "https://www.aniya24.com",
      "state": "ok",
-     "checkedAt": "2026-12-07T01:22:34.908Z",
+     "checkedAt": "2026-12-07T02:52:33.811Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "",
@@ -358,8 +358,8 @@
     {
      "key": "toonkor",
      "name": "툰코",
-     "addr": "013.toonkor.net",
-     "link": "https://013.toonkor.net",
+     "addr": "014.toonkor.net",
+     "link": "https://014.toonkor.net",
      "state": "ok",
      "checkedAt": "2026-12-07T00:38:16.551Z",
      "msg": "목록 30개, 회차 307개, 이미지 122장(첫 그림 열림), 연재",
@@ -371,8 +371,8 @@
      "phone": null,
      "addrSince": "2026-12-04T04:59:37.497Z",
      "note": {
-      "d": "2026-12-06",
-      "t": "필터 맨 위 📝 업데이트 내역을 최근 3개까지 보여 줌 · 애니요미 전용 내역 페이지(애니요미업데이트내역.md)"
+      "d": "2026-12-07",
+      "t": "기본 주소 014.toonkor.net 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
      }
     },
     {
@@ -381,7 +381,7 @@
      "addr": "mtoon178.asia",
      "link": "https://mtoon178.asia",
      "state": "ok",
-     "checkedAt": "2026-12-07T01:22:34.987Z",
+     "checkedAt": "2026-12-07T02:52:33.917Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.59",
@@ -421,7 +421,7 @@
      "addr": "newxtoon5.com",
      "link": "https://newxtoon5.com",
      "state": "ok",
-     "checkedAt": "2026-12-07T01:22:35.390Z",
+     "checkedAt": "2026-12-07T02:52:34.292Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.3.87",
@@ -441,7 +441,7 @@
      "addr": "comic.naver.com",
      "link": "https://comic.naver.com",
      "state": "ok",
-     "checkedAt": "2026-12-07T01:22:36.031Z",
+     "checkedAt": "2026-12-07T02:52:34.976Z",
      "msg": "서버 응답 (HTTP 302)",
      "since": "",
      "js": "0.1.38",
@@ -458,8 +458,8 @@
     {
      "key": "bookkor",
      "name": "북코 소설",
-     "addr": "020.bookkor.com",
-     "link": "https://020.bookkor.com",
+     "addr": "021.bookkor.com",
+     "link": "https://021.bookkor.com",
      "state": "ok",
      "checkedAt": "2026-12-07T00:38:15.145Z",
      "msg": "목록 10개, 회차 1989개, 본문 5320자, 연재",
@@ -471,8 +471,8 @@
      "phone": null,
      "addrSince": "2026-12-04T04:59:36.749Z",
      "note": {
-      "d": "2026-12-06",
-      "t": "필터 맨 위 📝 업데이트 내역을 최근 3개까지 보여 줌 · 애니요미 전용 내역 페이지(애니요미업데이트내역.md)"
+      "d": "2026-12-07",
+      "t": "기본 주소 021.bookkor.com 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
      }
     },
     {
@@ -481,7 +481,7 @@
      "addr": "toki38.com",
      "link": "https://toki38.com",
      "state": "ok",
-     "checkedAt": "2026-12-07T01:22:36.128Z",
+     "checkedAt": "2026-12-07T02:52:35.067Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.15",
@@ -501,7 +501,7 @@
      "addr": "mangadex.org",
      "link": "https://mangadex.org",
      "state": "ok",
-     "checkedAt": "2026-12-07T01:22:36.321Z",
+     "checkedAt": "2026-12-07T02:52:35.299Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.4",
