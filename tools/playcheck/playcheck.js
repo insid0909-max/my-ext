@@ -17,10 +17,21 @@ const TARGETS = [
     { key: "avovo", file: "anime/avovo.js", abroad: true },
 ];
 const T = 90000;
+const UA = "Mozilla/5.0 (Linux; Android 13; 22081212UG Build/TKQ1.220829.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/114.0.5735.131 Mobile Safari/537.36";
 
 function withTimeout(p, ms, label) {
     let t;
     return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(`${label} 시간 초과`)), ms); })]).finally(() => clearTimeout(t));
+}
+
+// 영상 서버에 앞 2바이트만 달라고 하고, 머리글(코드·종류)만 본 뒤 바로 끊음 (Range 를 무시하고 영상 전체를 보내는 서버도 있음)
+async function peek(url, headers) {
+    const h = Object.assign({ "Range": "bytes=0-1" }, headers || {});
+    if (!Object.keys(h).some((k) => k.toLowerCase() === "user-agent")) h["User-Agent"] = UA;
+    const res = await fetch(url, { headers: h, redirect: "follow", signal: AbortSignal.timeout(20000) });
+    const type = res.headers.get("content-type") || "";
+    try { await res.body.cancel(); } catch (e) { /* 이미 끝남 */ }
+    return { statusCode: res.status, type };
 }
 
 // 영상 앞부분만 받아 열리는지: mp4 는 Range 2바이트, m3u8 은 목록 → (화질 목록이면 첫 화질) → 첫 조각
@@ -39,13 +50,13 @@ async function openVideo(v) {
             if (!line) return { ok: false, msg: "영상 목록이 비어 있음" };
             const next = new URL(line.trim(), r.url || u).href;
             if (/\.m3u8(?:[?#]|$)/i.test(next) || /#EXT-X-STREAM-INF/.test(body)) { u = next; continue; }
-            const s = await request("GET", next, Object.assign({ Range: "bytes=0-1" }, headers));
+            const s = await peek(next, headers);
             return s.statusCode === 200 || s.statusCode === 206 ? { ok: true, msg: `HLS 조각 ${s.statusCode}` } : { ok: false, msg: `HLS 조각 HTTP ${s.statusCode}` };
         }
         return { ok: false, msg: "영상 목록이 계속 다른 목록을 가리킴" };
     }
-    const r = await request("GET", url, Object.assign({ Range: "bytes=0-1" }, headers));
-    const type = String(r.headers && r.headers["content-type"] || "");
+    const r = await peek(url, headers);
+    const type = r.type;
     if ((r.statusCode === 200 || r.statusCode === 206) && !/text\/html|json/i.test(type)) return { ok: true, msg: `영상 ${r.statusCode}` };
     return { ok: false, msg: `영상 서버 HTTP ${r.statusCode}${/text\/html|json/i.test(type) ? " (영상 대신 화면)" : ""}` };
 }
@@ -73,14 +84,21 @@ async function checkOne(t) {
             if (!eps.length) throw new Error("회차 0개");
             // 망가요미는 회차를 최신이 앞에 둠 — 본편(재생) 회차를 고름
             const ep = eps.find((e) => !/쇼츠/.test(e.name || "")) || eps[0];
-            const videos = await withTimeout(ext.getVideoList(ep.url), T, "영상 주소");
+            let videos;
+            try {
+                videos = await withTimeout(ext.getVideoList(ep.url), T, "영상 주소");
+            } catch (e) {
+                throw new Error(`영상 주소: ${String(e.message || e).substring(0, 100)}`);
+            }
             if (!videos || !videos.length) throw new Error("영상 주소 0개");
             let why = "";
             for (const v of videos.slice(0, 3)) {
-                const o = await withTimeout(openVideo(v), T, "영상 열기");
+                const o = await withTimeout(openVideo(v), T, "영상 열기").catch((e) => ({ ok: false, msg: `영상 열기: ${String(e.message || e).substring(0, 60)}` }));
                 if (o.ok) return { state: "ok", msg: `영상 ${videos.length}개 · ${v.quality || ""} ${o.msg}`.replace(/\s+/g, " ") };
                 why = o.msg;
             }
+            // 해외에서 막히는 사이트는 영상 서버도 해외 점검기를 막을 수 있음 (MissAV: 앱은 앱 안 중계로 재생)
+            if (t.abroad && /HTTP 403/.test(why)) return { state: "abroad", msg: `영상 주소까지 정상 · 영상 서버가 해외 점검기를 막음(${why}) — 휴대폰에서만 확인` };
             throw new Error(`영상 주소는 받았지만 안 열림 [${why}]`);
         } catch (e) {
             last = `${String(item.name || "").substring(0, 20)}: ${String(e.message || e).substring(0, 120)}`;
