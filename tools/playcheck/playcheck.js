@@ -1,6 +1,6 @@
 // 재생 점검 (2026-12-08, 사용자 "추천 순서대로 1, 2번 진행"): 확장마다 목록 첫 작품 → 회차 → 영상 주소 → 영상 서버까지 실제로 열어 봄.
 // 영상 주소를 받는 것만이 아니라 영상 앞부분(2바이트)이 열리는지까지 봐서, Javtiful 0.0.6 처럼 영상 서버가 머리글(Origin)을 바꿔 막는 경우도 잡음.
-// 해외(GitHub)에서 막힌 사이트는 "해외 차단"으로 적고 문제로 세지 않음. 정상 → 문제로 바뀐 것이 있으면 실행을 실패로 끝내 알림이 가게 함.
+// 해외(GitHub)에서 막힌 사이트는 "해외 차단"으로 적고 문제로 세지 않음. 두 번 연속 실패해 "문제"로 바뀐 것이 있으면 실행을 실패로 끝내 알림이 가게 함.
 // 사용: node playcheck.js <저장소 경로> <결과 파일(playcheck.json)>
 "use strict";
 const fs = require("fs");
@@ -75,9 +75,9 @@ async function checkOne(t) {
         if (t.abroad) return { state: "abroad", msg: "해외에서 목록 0개 — 휴대폰에서만 확인" };
         throw new Error("목록: 작품 0개");
     }
-    // 첫 작품이 프리미엄 등으로 안 되면 다음 작품도 (최대 3개)
+    // 첫 작품이 프리미엄 등으로 안 되면 다음 작품도 (최대 5개)
     let last = "";
-    for (const item of list.slice(0, 3)) {
+    for (const item of list.slice(0, 5)) {
         try {
             const d = await withTimeout(ext.getDetail(item.link), T, "회차");
             const eps = (d && (d.episodes || d.chapters)) || [];
@@ -113,15 +113,17 @@ async function checkOne(t) {
     const broke = [];
     for (const t of TARGETS) {
         let r;
+        const was = prev.items && prev.items[t.key];
         try {
             r = await checkOne(t);
         } catch (e) {
-            r = { state: "fail", msg: String(e.message || e).substring(0, 200) };
+            // 해외 점검기에는 사이트가 가끔 다른 화면을 줌 → 처음 실패는 "확인 중", 두 번 연속일 때만 "문제"(알림)
+            const again = was && (was.state === "suspect" || was.state === "fail");
+            r = { state: again ? "fail" : "suspect", msg: String(e.message || e).substring(0, 200) };
         }
-        const was = prev.items && prev.items[t.key];
         const since = was && was.state === r.state ? was.since : new Date().toISOString();
         items[t.key] = Object.assign(r, { at: new Date().toISOString(), since });
-        console.log(`[재생 점검] ${t.key}: ${{ ok: "정상", fail: "문제", abroad: "해외 차단" }[r.state]} - ${r.msg}`);
+        console.log(`[재생 점검] ${t.key}: ${{ ok: "정상", fail: "문제", suspect: "확인 중(한 번 실패)", abroad: "해외 차단" }[r.state]} - ${r.msg}`);
         if (r.state === "fail" && (!was || was.state !== "fail")) broke.push(t.key);
     }
     fs.writeFileSync(outFile, JSON.stringify({ items }, null, 1) + "\n");

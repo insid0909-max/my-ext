@@ -2,7 +2,7 @@ name: 재생 점검
 
 # 재생 점검 (2026-12-08, 사용자 "추천 순서대로 1, 2번 진행")
 # 하루 두 번, 확장마다 목록 → 회차 → 영상 주소 → 영상 서버(앞 2바이트)까지 실제로 열어 봄 (tools/playcheck/playcheck.js).
-# 결과는 status 가지 playcheck.json 에 둠. 정상이던 확장이 문제로 바뀌면 이 실행이 실패로 끝나 GitHub 알림이 감.
+# 결과는 status 가지 playcheck.json 에 둠. 두 번 연속 실패한 확장이 생기면(처음 실패는 "확인 중") 이 실행이 실패로 끝나 GitHub 알림이 감.
 on:
   schedule:
     - cron: '23 3,15 * * *'
