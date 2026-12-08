@@ -12,7 +12,8 @@ const [root = ".", outFile = "playcheck.json"] = process.argv.slice(2);
 const TARGETS = [
     { key: "javtiful", file: "anime/javtiful.js" },
     { key: "xvideos", file: "anime/xvideos.js" },
-    { key: "xhamster", file: "anime/xhamster.js" },
+    // xhamster 는 GitHub 서버에 목록·영상 화면을 들쭉날쭉하게 줌(2026-12-08 세 번: 정상 → 영상 주소 없음 → 목록 0개, 이 작업 환경은 6작품 정상)
+    { key: "xhamster", file: "anime/xhamster.js", abroad: true },
     { key: "missav", file: "anime/missav.js", abroad: true },
     { key: "avovo", file: "anime/avovo.js", abroad: true },
 ];
