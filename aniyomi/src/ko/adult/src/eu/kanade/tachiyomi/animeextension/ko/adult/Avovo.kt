@@ -484,6 +484,17 @@ class Avovo : AnimeHttpSource(), ConfigurableAnimeSource {
 
     // ================= 재생 =================
     override suspend fun getVideoList(episode: SEpisode): List<Video> = withContext(Dispatchers.IO) {
+        // 정해진 길이 안 되면 숨은 화면으로 사이트 플레이어가 부른 영상 주소를 씀 (사이트가 재생 방식을 바꿔도 버티게, 자막은 없음)
+        val direct = runCatching { directVideos(episode) }
+        direct.exceptionOrNull()?.let { if (it is kotlinx.coroutines.CancellationException) throw it }
+        direct.getOrNull()?.takeIf { it.isNotEmpty() }?.let { return@withContext it }
+        val page = if (episode.url.startsWith("http")) episode.url else baseUrl + episode.url
+        val (sniffed, why) = WebSniff.fallback(client, page, "$baseUrl/", h()["User-Agent"], "$LABEL (웹뷰)")
+        sniffed?.let { return@withContext HlsQuality.sort(prefs(), it) }
+        throw Exception("${direct.exceptionOrNull()?.message ?: "영상 없음"} · 웹뷰로도 못 찾음 [$why]")
+    }
+
+    private fun directVideos(episode: SEpisode): List<Video> {
         val player = if (episode.url.contains("/v.php")) {
             episode.url
         } else {
@@ -525,7 +536,7 @@ class Avovo : AnimeHttpSource(), ConfigurableAnimeSource {
             val q = HlsQuality.withRes("$LABEL ${if (hls) "HLS" else "MP4"}${if (i > 0) " #${i + 1}" else ""}", u) + if (info.isNotEmpty()) " · $info" else ""
             Video(u, q, u, vh, subs)
         }
-        HlsQuality.sort(prefs(), out)
+        return HlsQuality.sort(prefs(), out)
     }
 
     override fun videoListParse(response: Response): List<Video> = throw UnsupportedOperationException()

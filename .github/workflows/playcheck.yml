@@ -1,0 +1,67 @@
+name: 재생 점검
+
+# 재생 점검 (2026-12-08, 사용자 "추천 순서대로 1, 2번 진행")
+# 하루 두 번, 확장마다 목록 → 회차 → 영상 주소 → 영상 서버(앞 2바이트)까지 실제로 열어 봄 (tools/playcheck/playcheck.js).
+# 결과는 status 가지 playcheck.json 에 둠. 정상이던 확장이 문제로 바뀌면 이 실행이 실패로 끝나 GitHub 알림이 감.
+on:
+  schedule:
+    - cron: '23 3,15 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'tools/playcheck/**'
+      - '.github/workflows/playcheck.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 상태판과 같은 status 가지에 쓰므로 같은 차례로
+concurrency:
+  group: status
+  cancel-in-progress: false
+
+jobs:
+  playcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 준비 (화면 읽기·웹뷰 흉내용 크롬)
+        run: cd tools/playcheck && npm install --no-save --silent linkedom@0.18 playwright-core@1.48.2
+
+      - name: status 가지 받기
+        run: |
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          DIR="$RUNNER_TEMP/status"
+          if git ls-remote --exit-code --heads "$REMOTE" status >/dev/null 2>&1; then
+            git clone -q --depth 1 -b status "$REMOTE" "$DIR"
+          else
+            mkdir -p "$DIR" && cd "$DIR" && git init -q -b status && git remote add origin "$REMOTE"
+          fi
+
+      - name: 재생 점검
+        id: check
+        env:
+          CHROME_CHANNEL: chrome
+        run: node tools/playcheck/playcheck.js "$GITHUB_WORKSPACE" "$RUNNER_TEMP/status/playcheck.json"
+
+      - name: 결과 저장
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/status"
+          [ -f playcheck.json ] || exit 0
+          git config user.name "insid0909-max"
+          git config user.email "266083559+insid0909-max@users.noreply.github.com"
+          git add playcheck.json
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -q -m "재생 점검 결과"
+          for i in 1 2 3; do git pull -q --rebase origin status 2>/dev/null; git push -q origin status && break; sleep 5; done

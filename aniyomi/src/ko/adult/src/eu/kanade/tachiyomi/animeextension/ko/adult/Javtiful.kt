@@ -380,10 +380,21 @@ class Javtiful : AnimeHttpSource(), ConfigurableAnimeSource {
     // ================= 재생 =================
     // 작품 화면의 재생표(ticket) → 재생 정보 요청 → 서명된 mp4 주소 (1시간). 쇼츠는 m3u8 그대로
     override suspend fun getVideoList(episode: SEpisode): List<Video> = withContext(Dispatchers.IO) {
-        val vh = Headers.Builder().set("Referer", "$baseUrl/").build()
         if (episode.url.startsWith("http") && episode.url.contains(".m3u8")) {
+            val vh = Headers.Builder().set("Referer", "$baseUrl/").build()
             return@withContext HlsQuality.sort(prefs(), HlsQuality.expand(client, episode.url, "$LABEL 쇼츠", vh))
         }
+        // 정해진 길이 안 되면 숨은 화면으로 사이트 플레이어가 부른 영상 주소를 씀 (사이트가 재생 방식을 바꿔도 버티게)
+        val direct = runCatching { directVideos(episode) }
+        direct.exceptionOrNull()?.let { if (it is kotlinx.coroutines.CancellationException) throw it }
+        direct.getOrNull()?.takeIf { it.isNotEmpty() }?.let { return@withContext it }
+        val (sniffed, why) = WebSniff.fallback(client, baseUrl + episode.url, "$baseUrl/", h()["User-Agent"], "$LABEL (웹뷰)")
+        sniffed?.let { return@withContext HlsQuality.sort(prefs(), it) }
+        throw Exception("${direct.exceptionOrNull()?.message ?: "영상 없음"} · 웹뷰로도 못 찾음 [$why]")
+    }
+
+    private fun directVideos(episode: SEpisode): List<Video> {
+        val vh = Headers.Builder().set("Referer", "$baseUrl/").build()
         val pageUrl = baseUrl + episode.url
         val html = client.newCall(GET(pageUrl, h())).execute().use { res ->
             if (!res.isSuccessful) throw Exception("작품 화면을 열지 못했어요 (HTTP ${res.code})")
@@ -432,7 +443,7 @@ class Javtiful : AnimeHttpSource(), ConfigurableAnimeSource {
                 }
             }
         }
-        HlsQuality.sort(prefs(), out)
+        return HlsQuality.sort(prefs(), out)
     }
 
     override fun videoListParse(response: Response): List<Video> = throw UnsupportedOperationException()

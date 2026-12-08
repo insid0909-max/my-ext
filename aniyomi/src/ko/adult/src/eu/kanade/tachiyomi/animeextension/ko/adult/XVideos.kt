@@ -16,6 +16,8 @@ import eu.kanade.tachiyomi.animesource.model.Track
 import eu.kanade.tachiyomi.animesource.model.Video
 import eu.kanade.tachiyomi.animesource.online.AnimeHttpSource
 import eu.kanade.tachiyomi.network.GET
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import okhttp3.Headers
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -265,6 +267,16 @@ class XVideos : AnimeHttpSource(), ConfigurableAnimeSource {
 
     // ================= 재생 =================
     override fun videoListRequest(episode: SEpisode): Request = GET(baseUrl + episode.url, h())
+
+    // 정해진 길이 안 되면 숨은 화면으로 사이트 플레이어가 부른 영상 주소를 씀 (사이트가 재생 방식을 바꿔도 버티게, 자막은 없음)
+    override suspend fun getVideoList(episode: SEpisode): List<Video> = withContext(Dispatchers.IO) {
+        val direct = runCatching { client.newCall(videoListRequest(episode)).execute().use { videoListParse(it) } }
+        direct.exceptionOrNull()?.let { if (it is kotlinx.coroutines.CancellationException) throw it }
+        direct.getOrNull()?.takeIf { it.isNotEmpty() }?.let { return@withContext it }
+        val (sniffed, why) = WebSniff.fallback(client, baseUrl + episode.url, "$baseUrl/", h()["User-Agent"], "$LABEL (웹뷰)")
+        sniffed?.let { return@withContext HlsQuality.sort(prefs(), it) }
+        throw Exception("${direct.exceptionOrNull()?.message ?: "영상 없음"} · 웹뷰로도 못 찾음 [$why]")
+    }
 
     override fun videoListParse(response: Response): List<Video> {
         val html = response.body.string()
