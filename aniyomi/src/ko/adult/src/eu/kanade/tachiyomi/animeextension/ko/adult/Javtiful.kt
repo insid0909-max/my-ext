@@ -37,7 +37,7 @@ import java.util.concurrent.ConcurrentHashMap
  * Javtiful (javtiful.com, 2026-11-17, 망가요미판 my-ext javtiful.js 0.0.2 와 같은 규칙, 해외에서 열려 구조 확인).
  * 목록 /ko/{videos|censored|uncensored|reducing-mosaic}?sort=&page=N, 카테고리 /ko/category/{이름}?sort=(popular|added_*)&video_type=,
  * 채널 /ko/channel/{slug}(정렬 없음), 검색 /ko/search?q=(정렬 없음). 카드 article.video-card, 다음 쪽 = page=N+1 링크.
- * 작품 /ko/video/{번호}/{slug}. 재생: 작품 화면 "playback":{endpoint,ticket} → POST ticket= → sources[].src(서명된 mp4 로 넘겨 줌, 1시간).
+ * 작품 /ko/video/{번호}/{slug}. 재생: 작품 화면 "playback":{endpoint(,ticket)} → POST (ticket=, 2026-12 부터 표 없이 endpoint 만) → sources[].src(서명된 mp4 로 넘겨 줌, 1시간).
  * 쇼츠: /ko/shorts 화면 "feed":{"items":[…],"cursor"} 8개 → 다음은 /ko/shorts/feed?cursor=&exclude=&hashtag=
  * (첫 화면이 준 쿠키 shorts_guest_feeds·shorts_visitor 필요 — 앱 쿠키 저장소가 들고 다님).
  */
@@ -390,18 +390,24 @@ class Javtiful : AnimeHttpSource(), ConfigurableAnimeSource {
             res.body.string()
         }
         val pb = PLAYBACK.find(html) ?: throw Exception("영상 정보를 못 찾았어요 [작품 화면에 재생표 없음 · 프리미엄·로그인 전용일 수 있어요]")
-        val endpoint = pb.groupValues[1].replace("\\/", "/")
-        val api = if (endpoint.startsWith("http")) endpoint else baseUrl + endpoint
+        var endpoint = pb.groupValues[1].replace("\\/", "/")
         val ph = headersBuilder().set("Referer", pageUrl).set("Origin", baseUrl).set("Accept", "application/json")
             .set("X-Requested-With", "XMLHttpRequest").build()
-        fun send(ticket: String): Pair<Int, JSONObject> =
-            client.newCall(POST(api, ph, FormBody.Builder().add("ticket", ticket).build())).execute().use { res ->
+        fun send(ticket: String): Pair<Int, JSONObject> {
+            val api = if (endpoint.startsWith("http")) endpoint else baseUrl + endpoint
+            val body = FormBody.Builder().apply { if (ticket.isNotEmpty()) add("ticket", ticket) }.build()
+            return client.newCall(POST(api, ph, body)).execute().use { res ->
                 res.code to (runCatching { JSONObject(res.body.string()) }.getOrNull() ?: JSONObject())
             }
-        var (code, data) = send(pb.groupValues[2])
+        }
+        val ticket = pb.groupValues[2]
+        var (code, data) = send(ticket)
         // 표가 만료됐으면 사이트가 새 표를 줌 (사이트 플레이어와 같게 한 번 더)
         if (code == 409 && data.optString("renewTicket").isNotEmpty()) {
-            val again = send(data.optString("renewTicket"))
+            // 표가 없는 모양이면 새 표로 endpoint 를 바꿈 (사이트 플레이어와 같게)
+            val renew = data.optString("renewTicket")
+            if (ticket.isEmpty()) endpoint = "/playback/token=" + java.net.URLEncoder.encode(renew, "UTF-8")
+            val again = send(if (ticket.isEmpty()) "" else renew)
             code = again.first
             data = again.second
         }
@@ -409,6 +415,8 @@ class Javtiful : AnimeHttpSource(), ConfigurableAnimeSource {
         if (!data.optBoolean("success") || srcs == null || srcs.length() == 0) {
             throw Exception("재생 정보를 못 받았어요 [재생 정보 HTTP $code · ${data.optString("message").take(60)}]")
         }
+        // 영상 서버(cdn)는 Origin 이 있어야 열어 줌 (사이트 플레이어가 crossOrigin 으로 보냄)
+        val mh = vh.newBuilder().set("Origin", baseUrl).build()
         val out = mutableListOf<Video>()
         val list = (0 until srcs.length()).mapNotNull { srcs.optJSONObject(it) }.sortedByDescending { it.optInt("size") }
         for (s in list) {
@@ -420,7 +428,7 @@ class Javtiful : AnimeHttpSource(), ConfigurableAnimeSource {
                 if (u.contains(".m3u8")) {
                     out.addAll(HlsQuality.expand(client, u, LABEL, vh))
                 } else {
-                    out.add(Video(u, "$LABEL${if (q.isNotEmpty()) " $q" else ""}${if (alt) " (대체)" else ""}", u, vh))
+                    out.add(Video(u, "$LABEL${if (q.isNotEmpty()) " $q" else ""}${if (alt) " (대체)" else ""}", u, mh))
                 }
             }
         }
@@ -495,7 +503,7 @@ class Javtiful : AnimeHttpSource(), ConfigurableAnimeSource {
         private val LIST_PATH = Regex("""^/(?:videos|censored|uncensored|reducing-mosaic|category/[^/?]+|channel/[^/?]+|actress/[^/?]+|search)(?:\?|$)""")
         private val PAGE_PARAM = Regex("""([?&])page=\d+&?""")
         private val VIDEO_ID = Regex("""/video/(\d+)""")
-        private val PLAYBACK = Regex(""""playback":\{"endpoint":"([^"]+)","ticket":"([^"]+)"""")
+        private val PLAYBACK = Regex(""""playback":\{"endpoint":"([^"]+)"(?:,"ticket":"([^"]*)")?""")
         private val DURATION = Regex(""""duration":"PT(?:(\d+)H)?(?:(\d+)M)?(?:\d+S)?"""")
         private val UPLOAD_DATE = Regex(""""uploadDate":"([^"]+)"""")
         private val KST = TimeZone.getTimeZone("Asia/Seoul")

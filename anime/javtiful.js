@@ -8,7 +8,7 @@ const mangayomiSources = [{
     "itemType": 1,
     "isNsfw": true,
     "hasCloudflare": false,
-    "version": "0.0.5",
+    "version": "0.0.6",
     "dateFormat": "",
     "dateFormatLocale": "",
     "pkgPath": "anime/javtiful.js"
@@ -715,19 +715,19 @@ class DefaultExtension extends MProvider {
             return hlsHint(qualitySort("javtiful_quality", await hlsExpand(this.client, url, `${LABEL} 쇼츠`, h)));
         }
         const html = await this.get(url);
-        const pb = /"playback":\{"endpoint":"([^"]+)","ticket":"([^"]+)"/.exec(html);
+        // 2026-12 사이트 바뀜: 표(ticket) 없이 endpoint 만 주기도 함 (예전 모양도 받음)
+        const pb = /"playback":\{"endpoint":"([^"]+)"(?:,"ticket":"([^"]*)")?/.exec(html);
         if (!pb) {
             const why = /premium|login/i.test((/"playback":\{[^}]{0,120}/.exec(html) || [""])[0]) ? "프리미엄·로그인 전용일 수 있어요" : "작품 화면에 재생표 없음";
             throw new Error(`영상 정보를 못 찾았어요 [${why}]`);
         }
         const base = this.getBaseUrl();
-        const endpoint = pb[1].replace(/\\\//g, "/");
-        const api = /^https?:/.test(endpoint) ? endpoint : base + endpoint;
-        const send = (ticket) => this.client.post(api, {
+        let endpoint = pb[1].replace(/\\\//g, "/");
+        const send = (ticket) => this.client.post(/^https?:/.test(endpoint) ? endpoint : base + endpoint, {
             "Referer": url, "Origin": base, "Accept": "application/json", "X-Requested-With": "XMLHttpRequest",
             "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-        }, `ticket=${encodeURIComponent(ticket)}`);
-        let res = await send(pb[2]);
+        }, ticket ? `ticket=${encodeURIComponent(ticket)}` : "");
+        let res = await send(pb[2] || "");
         let data = {};
         try {
             data = JSON.parse(String(res.body || "{}"));
@@ -736,7 +736,12 @@ class DefaultExtension extends MProvider {
         }
         // 표가 만료됐으면 사이트가 새 표를 줌 (사이트 플레이어와 같게 한 번 더)
         if (res.statusCode === 409 && data.renewTicket) {
-            res = await send(String(data.renewTicket));
+            // 표가 없는 모양이면 새 표로 endpoint 를 바꿈 (사이트 플레이어와 같게)
+            if (pb[2]) res = await send(String(data.renewTicket));
+            else {
+                endpoint = "/playback/token=" + encodeURIComponent(String(data.renewTicket));
+                res = await send("");
+            }
             try {
                 data = JSON.parse(String(res.body || "{}"));
             } catch (e) {
@@ -746,7 +751,8 @@ class DefaultExtension extends MProvider {
         if (!data.success || !Array.isArray(data.sources) || !data.sources.length) {
             throw new Error(`재생 정보를 못 받았어요 [재생 정보 HTTP ${res.statusCode} · ${String(data.message || res.body || "").replace(/\s+/g, " ").substring(0, 60)}]`);
         }
-        const headers = { "Referer": `${base}/` };
+        // 영상 서버(cdn)는 Origin 이 있어야 열어 줌 (사이트 플레이어가 crossOrigin 으로 보냄)
+        const headers = { "Referer": `${base}/`, "Origin": base };
         const out = [];
         const srcs = data.sources.slice().sort((a, b) => (Number(b.size) || 0) - (Number(a.size) || 0));
         for (const s of srcs) {
