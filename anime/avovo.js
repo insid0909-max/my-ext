@@ -8,7 +8,7 @@ const mangayomiSources = [{
     "itemType": 1,
     "isNsfw": true,
     "hasCloudflare": false,
-    "version": "0.1.4",
+    "version": "0.1.5",
     "dateFormat": "",
     "dateFormatLocale": "",
     "pkgPath": "anime/avovo.js"
@@ -23,6 +23,7 @@ const mangayomiSources = [{
 // - 재생: 플레이어 화면 <video data-src="https://vcdn.cdnvplay.com/bcdn_token=…&expires=…&token_path=%2F/JAV1/…mp4">
 //   웹뷰·암호 없음. 영상 요청에 Referer=https://play.cdnvplay.com/ 가 있어야 열림(없으면 403). 토큰은 시간 제한이라 재생 직전에 받음.
 //   자막: 플레이어 화면 CAP_SID → caption.php (아래 "자막" 부분 참고)
+// 0.1.5 (2026-12-09): 분류 "LTX"(LTX 장르 = /search/results/?genres=756, 정렬 됨) · 랭킹(현재 /rank/?period=&board= · 기록 /rank/archive/?period=&date|week|month= · 명예의 전당 /rank/hall_of_fame/ 묶음 3개), 한 쪽 20개
 // 0.0.2 (2026-11-28): 한국어 자막 — 플레이어 caption.php 의 조각별 AES-GCM 자막을 풀어 WEBVTT 로 붙임(설정에서 끌 수 있음)
 // 0.0.1 (2026-11-28): 첫 시험판 — 게시판 6개 · 정렬 4개 · 전체 검색 · 인기/최신 탭 규칙 · 새 주소 자동 따라가기 · 선호 화질 · 📡/📝 줄
 
@@ -35,11 +36,17 @@ const DOMAINS_URL = "https://raw.githubusercontent.com/insid0909-max/my-ext/main
 const NOTES_URL = "https://raw.githubusercontent.com/insid0909-max/my-ext/main/changelog.json";
 const INDEX_URL = "https://raw.githubusercontent.com/insid0909-max/my-ext/main/index.json";
 // 분류: 0 = 전체(검색은 모든 게시판, 목록은 모자이크제거)
-const CATS = [["전체", ""], ["일본 유모야동", "jav"], ["일본 아마추어야동", "javmgs"], ["일본 노모야동", "javu"], ["일본 FC2야동", "javfc2"], ["모자이크제거야동", "javremove"], ["일본 유출야동", "javleak"]];
+const CATS = [["전체", ""], ["일본 유모야동", "jav"], ["일본 아마추어야동", "javmgs"], ["일본 노모야동", "javu"], ["일본 FC2야동", "javfc2"], ["모자이크제거야동", "javremove"], ["일본 유출야동", "javleak"], ["LTX", "ltx"]];
+const LTX_GENRE = "756"; // 사이트 장르 번호 (바뀌면 이름 "LTX" 로 다시 찾음)
+// 랭킹: 현재(기간·게시판) · 기록(기간·몇 번째 전) · 명예의 전당(묶음 제목으로 찾음)
+const RANKS = [["끔", ""], ["현재 랭킹 · 일간", "now:daily"], ["현재 랭킹 · 주간", "now:weekly"], ["현재 랭킹 · 월간", "now:monthly"],
+    ["랭킹 기록 · 일간", "arc:daily"], ["랭킹 기록 · 주간", "arc:weekly"], ["랭킹 기록 · 월간", "arc:monthly"],
+    ["명예의 전당 · 역대 최고 점수", "hof:역대 최고 점수"], ["명예의 전당 · 주간 1위 최다 보유", "hof:주간 1위 최다 보유"], ["명예의 전당 · TOP 10 최장 연속", "hof:TOP 10 최장 연속"]];
+const BACKS = Array.from({ length: 30 }, (_, i) => i === 0 ? "가장 최근 기록" : `${i}개 전 기록`);
 const ORDERS = [["최신순", "date"], ["조회순", "views"], ["추천순", "likes"], ["댓글순", "comments"]];
-const RULE_SIZES = [CATS.length, ORDERS.length];
-const DEFAULT_POPULAR = [0, 1];
-const DEFAULT_LATEST = [0, 0];
+const RULE_SIZES = [CATS.length, ORDERS.length, RANKS.length];
+const DEFAULT_POPULAR = [0, 1, 0];
+const DEFAULT_LATEST = [0, 0, 0];
 const RULE_CHOICES = [
     "저장하지 않음 (필터 결과만 보기)",
     "현재 조건을 인기 탭에 저장",
@@ -51,6 +58,8 @@ const RULE_CHOICES = [
 const RULE_NAME = "인기/최신 탭 규칙";
 const F_CAT = "분류";
 const F_ORDER = "정렬";
+const F_RANK = "랭킹";
+const F_BACK = "랭킹 기록 시점";
 const F_ACTOR = "배우 (예: 카와키타 사이카)";
 const F_GENRE = "장르 (예: 거유, 질내사정)";
 const F_STUDIO = "제작사 (예: FALENO)";
@@ -179,6 +188,7 @@ function ruleRead(popular) {
     const raw = gget(`${KEY}_${popular ? "pop" : "latest"}_rule2`, "");
     if (!raw) return null;
     const idx = raw.split(",").map((x) => parseInt(x, 10));
+    if (idx.length === 2) idx.push(0); // 0.1.4 까지 저장한 규칙(분류·정렬)은 랭킹 끔으로
     if (idx.length !== RULE_SIZES.length || idx.some((v, i) => !(v >= 0 && v < RULE_SIZES[i]))) return null;
     return idx;
 }
@@ -190,7 +200,13 @@ function ruleApply(rule, idx) {
     else if (rule === 4) gset(latest, "");
     else if (rule === 5) { gset(pop, ""); gset(latest, ""); }
 }
-function ruleText(i) { return [CATS[i[0]][0], ORDERS[i[1]][0]].join(" · "); }
+function ruleText(i) {
+    if (!i[2]) return [CATS[i[0]][0], ORDERS[i[1]][0]].join(" · ");
+    const r = RANKS[i[2]];
+    return /^now:/.test(r[1]) && rankBoard(i[0]) ? `${r[0]} · ${CATS[i[0]][0]}` : r[0];
+}
+// 랭킹 게시판: 전체·LTX 는 모든 게시판
+function rankBoard(cat) { const s = CATS[cat] ? CATS[cat][1] : ""; return s && s !== "ltx" ? s : ""; }
 function ruleFilters() {
     const pop = ruleRead(true), latest = ruleRead(false);
     return [
@@ -447,11 +463,83 @@ class DefaultExtension extends MProvider {
         return { list, hasNextPage };
     }
 
-    // 게시판 목록(또는 검색어 있으면 게시판 안 검색 / 전체 검색)
-    async listing(cat, order, query, page) {
-        const slug = CATS[cat] ? CATS[cat][1] : "";
+    // 랭킹·명예의 전당·내취향 결과 카드 (제목은 "품번 배우" 칸 우선, 순위 동그라미가 있으면 "N위 · " 붙임)
+    parseCards(html, ranked) {
+        const list = [], seen = {};
+        const re = /<a\s+href="(\/v\/[a-z0-9]+\/\d+\/)(?:\?[^"]*)?"[^>]*>([\s\S]*?)<\/a>/gi;
+        let m;
+        while ((m = re.exec(html))) {
+            if (seen[m[1]]) continue;
+            seen[m[1]] = true;
+            const t = /<div[^>]*class="text-xs truncate(?:\s[^"]*)?"[^>]*>([\s\S]*?)<\/div>/i.exec(m[2]) || /<div[^>]*class="font-(?:medium|semibold)[^"]*"[^>]*>([\s\S]*?)<\/div>/i.exec(m[2]);
+            let name = t ? strip(t[1]) : "";
+            if (!name) continue;
+            if (ranked) { const n = /<span[^>]*class="absolute top-[^"]*"[^>]*>\s*(\d{1,3})\s*<\/span>/i.exec(m[2]); if (n) name = `${n[1]}위 · ${name}`; }
+            const im = /<img[^>]+src="(https?:\/\/[^"]+)"/i.exec(m[2]);
+            list.push({ name, imageUrl: im ? ent(im[1]) : "", link: m[1] });
+        }
+        return list;
+    }
+
+    // 랭킹 (한 쪽 20개로 끝)
+    async rankList(rank, cat, back, page) {
+        if (Number(page) > 1) return { list: [], hasNextPage: false };
+        const [kind, arg] = [rank.split(":")[0], rank.substring(rank.indexOf(":") + 1)];
+        let html;
+        if (kind === "now") {
+            const b = rankBoard(cat);
+            html = await this.page(`/rank/?period=${arg}${b ? "&board=" + b : ""}`);
+        } else if (kind === "arc") {
+            html = await this.page(`/rank/archive/?period=${arg}`);
+            const n = Number(back) || 0;
+            if (n > 0) {
+                // 기록이 있는 날·주·달 목록(최근 것부터)에서 n 번째 전
+                const keys = [], re = /[?&;](date|week|month)=(\d{4}-(?:W?\d{2})(?:-\d{2})?)/g;
+                let m;
+                while ((m = re.exec(html))) if (keys.findIndex((k) => k[1] === m[2]) < 0) keys.push([m[1], m[2]]);
+                keys.sort((a, b) => (a[1] < b[1] ? 1 : a[1] > b[1] ? -1 : 0));
+                if (n >= keys.length) throw new Error(`랭킹 기록이 ${keys.length}개뿐이에요 (${keys.length ? keys.length - 1 : 0}개 전까지)`);
+                html = await this.page(`/rank/archive/?period=${arg}&${keys[n][0]}=${keys[n][1]}`);
+            }
+        } else {
+            html = await this.page("/rank/hall_of_fame/");
+            const secs = html.split(/<h2[\s>]/i).slice(1);
+            const hit = secs.find((x) => strip(x.substring(0, x.search(/<\/h2>/i) + 1)).indexOf(arg) >= 0);
+            if (!hit) throw new Error(`명예의 전당에서 "${arg}" 묶음을 못 찾았어요`);
+            html = hit;
+        }
+        return { list: this.parseCards(html, true), hasNextPage: false };
+    }
+
+    // LTX 장르 (사이트 내취향 결과 화면, 정렬 됨)
+    async ltxList(order, page) {
+        const sort = PREF_SORT[ORDERS[order] ? ORDERS[order][1] : "date"] || "latest";
+        const pg = Number(page) || 1;
+        const go = async (id) => {
+            const pr = [`genres=${id}`];
+            if (sort !== "latest") pr.push(`sort=${sort}`);
+            if (pg > 1) pr.push(`page=${pg}`);
+            const r = await this.client.get(`${SITE}/search/results/?${pr.join("&")}`, { "User-Agent": UA, "Referer": SITE + "/search/preference/", "HX-Request": "true", "Accept": "text/html,*/*" });
+            if (Number(r.statusCode) !== 200) throw new Error(`LTX 목록 실패 [HTTP ${r.statusCode}]`);
+            const html = String(r.body || ""), list = this.parseCards(html, false);
+            return { list, hasNextPage: list.length > 0 && new RegExp(`[?&;]page=${pg + 1}(?!\\d)`).test(html) };
+        };
+        const r = await go(gget("avovo_ltx_id", LTX_GENRE));
+        if (r.list.length || pg > 1) return r;
+        const ids = await this.prefIds("genre", "LTX");
+        if (!ids.length) return r;
+        gset("avovo_ltx_id", ids[0]);
+        return go(ids[0]);
+    }
+
+    // 게시판 목록(또는 검색어 있으면 게시판 안 검색 / 전체 검색) · LTX · 랭킹
+    async listing(cat, order, query, page, rank, back) {
+        let slug = CATS[cat] ? CATS[cat][1] : "";
         const sort = ORDERS[order] ? ORDERS[order][1] : "date";
         const q = String(query || "").trim();
+        const rk = RANKS[rank] ? RANKS[rank][1] : "";
+        if (!q && rk) return this.rankList(rk, cat, back, page);
+        if (slug === "ltx") { if (!q) return this.ltxList(order, page); slug = ""; }
         const p = Number(page) > 1 ? `&page=${Number(page)}` : "";
         let path;
         if (q && !slug) path = `/search/posts/?q=${encodeURIComponent(q)}&group=v${p}`;
@@ -459,19 +547,20 @@ class DefaultExtension extends MProvider {
         return this.parseList(await this.page(path), Number(page) || 1);
     }
 
-    async getPopular(page) { const r = ruleRead(true) || DEFAULT_POPULAR; return this.listing(r[0], r[1], "", page); }
-    async getLatestUpdates(page) { const r = ruleRead(false) || DEFAULT_LATEST; return this.listing(r[0], r[1], "", page); }
+    async getPopular(page) { const r = ruleRead(true) || DEFAULT_POPULAR; return this.listing(r[0], r[1], "", page, r[2], 0); }
+    async getLatestUpdates(page) { const r = ruleRead(false) || DEFAULT_LATEST; return this.listing(r[0], r[1], "", page, r[2], 0); }
 
     async search(query, page, filters) {
         const fl = filters || [], get = (n) => fl.find((x) => x && x.name === n);
-        const c = get(F_CAT), o = get(F_ORDER);
+        const c = get(F_CAT), o = get(F_ORDER), rk = get(F_RANK), bk = get(F_BACK);
         const cat = c ? Number(c.state) || 0 : 0, order = o ? Number(o.state) || 0 : 0;
+        const rank = rk ? Number(rk.state) || 0 : 0, back = bk ? Number(bk.state) || 0 : 0;
         const q = String(query || "").trim();
         if (!q) {
             const rf = get(RULE_NAME), rule = rf ? Number(rf.state) || 0 : 0;
-            if (rule) ruleApply(rule, [cat, order]);
+            if (rule) ruleApply(rule, [cat, order, rank]);
         }
-        return this.listing(cat, order, q, page);
+        return this.listing(cat, order, q, page, rank, back);
     }
 
     async getDetail(url) {
@@ -585,7 +674,10 @@ class DefaultExtension extends MProvider {
         const list = [
             sel(F_CAT, CATS),
             sel(F_ORDER, ORDERS),
-            { type_name: "HeaderFilter", name: "분류 \"전체\"는 검색어가 있을 때 모든 게시판에서 찾음 (목록은 모자이크제거)" },
+            { type_name: "HeaderFilter", name: "분류 \"전체\"는 검색어가 있을 때 모든 게시판에서 찾음 (목록은 모자이크제거) · \"LTX\"는 LTX 장르(검색어가 있으면 전체 검색)" },
+            sel(F_RANK, RANKS),
+            sel(F_BACK, BACKS.map((b) => [b, b])),
+            { type_name: "HeaderFilter", name: "랭킹을 고르면 정렬 무시 · 현재 랭킹은 분류의 게시판으로(전체·LTX는 모든 게시판) · 기록 시점은 \"랭킹 기록\"만 · 한 쪽(20개)으로 끝" },
             { type_name: "HeaderFilter", name: "내취향 검색: 아래 칸을 채우면 검색어는 무시 (여러 개는 쉼표로, 모두 만족하는 영상만)" },
             { type_name: "TextFilter", name: F_ACTOR, state: "" },
             { type_name: "TextFilter", name: F_GENRE, state: "" },
@@ -663,7 +755,11 @@ class DefaultExtension extends MProvider {
         const sort = PREF_SORT[ORDERS[order] ? ORDERS[order][1] : "date"] || "latest";
         if (sort !== "latest") pr.push(`sort=${sort}`);
         const slug = CATS[cat] ? CATS[cat][1] : "";
-        if (slug) pr.push(`board=${slug}`);
+        if (slug === "ltx") {
+            const g = pr.findIndex((x) => x.startsWith("genres="));
+            const lid = gget("avovo_ltx_id", LTX_GENRE);
+            if (g >= 0) pr[g] += "," + lid; else pr.push(`genres=${lid}`);
+        } else if (slug) pr.push(`board=${slug}`);
         const pg = Number(page) || 1;
         if (pg > 1) pr.push(`page=${pg}`);
         const r = await this.client.get(`${SITE}/search/results/?${pr.join("&")}`, { "User-Agent": UA, "Referer": SITE + "/search/preference/", "HX-Request": "true", "Accept": "text/html,*/*" });
