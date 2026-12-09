@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-09T00:22:37.452Z",
+ "generatedAt": "2026-12-09T00:52:41.202Z",
  "runs": {
-  "anime": "2026-12-08T08:36:14.995Z",
-  "webtoon": "2026-12-08T08:35:51.389Z"
+  "anime": "2026-12-09T00:37:55.925Z",
+  "webtoon": "2026-12-09T00:38:20.643Z"
  },
  "groups": [
   {
@@ -36,11 +36,11 @@
     {
      "key": "hoohootv",
      "name": "후후티비",
-     "addr": "qw.hoohootv483.xyz",
-     "link": "https://qw.hoohootv483.xyz",
+     "addr": "rl.hoohootv483.xyz",
+     "link": "https://rl.hoohootv483.xyz",
      "state": "ok",
-     "checkedAt": "2026-12-09T00:22:36.174Z",
-     "msg": "서버 응답 · 넘겨 줌 → rl.hoohootv483.xyz",
+     "checkedAt": "2026-12-09T00:52:39.875Z",
+     "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.2.30",
      "kt": true,
@@ -51,7 +51,7 @@
       "ok": false,
       "msg": "못 받음 6초 시간 초과"
      },
-     "addrSince": "2026-12-08",
+     "addrSince": "2026-12-09",
      "note": {
       "d": "2026-12-08",
       "t": "망가요미 0.2.30: 재생 시작이 매번 7~8초 늦던 것 — 회차 화면도 사이트 넘김을 바로 따라가 받음"
@@ -63,7 +63,7 @@
      "addr": "tvwiki73.net",
      "link": "https://tvwiki73.net",
      "state": "ok",
-     "checkedAt": "2026-12-08T08:36:12.689Z",
+     "checkedAt": "2026-12-09T00:37:53.156Z",
      "msg": "목록 30개, 회차 828개, 연재",
      "since": "",
      "js": "1.0.32",
@@ -73,8 +73,8 @@
      "phone": null,
      "addrSince": "2026-12-08",
      "note": {
-      "d": "2026-12-07",
-      "t": "기본 주소 tvwiki72.net 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
+      "d": "2026-12-09",
+      "t": "사이트가 재생 방식을 바꿔 영상을 못 불러오면, 숨은 화면으로 사이트 플레이어가 부른 영상 주소를 잡아 재생 (자막은 없음, TVroom 8819)"
      }
     },
     {
@@ -83,7 +83,7 @@
      "addr": "k12.kotbc2.com",
      "link": "https://k12.kotbc2.com",
      "state": "ok",
-     "checkedAt": "2026-12-09T00:22:36.226Z",
+     "checkedAt": "2026-12-09T00:52:39.967Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.28",
@@ -127,7 +127,7 @@
      "addr": "a101.ohli24.net",
      "link": "https://a101.ohli24.net",
      "state": "ok",
-     "checkedAt": "2026-12-09T00:22:36.286Z",
+     "checkedAt": "2026-12-09T00:52:40.053Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.31",
@@ -147,7 +147,7 @@
      "addr": "a101.aniweek.com",
      "link": "https://a101.aniweek.com",
      "state": "ok",
-     "checkedAt": "2026-12-09T00:22:36.353Z",
+     "checkedAt": "2026-12-09T00:52:40.133Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.7",
@@ -167,7 +167,7 @@
      "addr": "linkani.tv",
      "link": "https://linkani.tv",
      "state": "ok",
-     "checkedAt": "2026-12-08T08:36:14.995Z",
+     "checkedAt": "2026-12-09T00:37:55.924Z",
      "msg": "목록 30개, 회차 14개, 영상 1개, 상태 미확인",
      "since": "",
      "js": "0.1.6",
@@ -177,8 +177,8 @@
      "phone": null,
      "addrSince": "",
      "note": {
-      "d": "2026-12-06",
-      "t": "애니요미 TVroom 8818: 필터 맨 위 📝 업데이트 내역을 최근 3개까지 보여 줌 · 애니요미 전용 내역 페이지(애니요미업데이트내역.md)"
+      "d": "2026-12-09",
+      "t": "사이트가 재생 방식을 바꿔 영상을 못 불러오면, 숨은 화면으로 사이트 플레이어가 부른 영상 주소를 잡아 재생 (자막은 없음, TVroom 8819)"
      }
     },
     {
@@ -187,7 +187,7 @@
      "addr": "www.aniya24.com",
      "link": "https://www.aniya24.com",
      "state": "ok",
-     "checkedAt": "2026-12-09T00:22:36.401Z",
+     "checkedAt": "2026-12-09T00:52:40.229Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "",
@@ -197,8 +197,8 @@
      "phone": null,
      "addrSince": "",
      "note": {
-      "d": "2026-11-30",
-      "t": "애니요미 TVroom 8815: 받아 온 화면에 어느 앱인지 표시, 매일 휴대폰으로 사이트 주소 확인(해외에서 못 보는 사이트)"
+      "d": "2026-12-09",
+      "t": "사이트가 재생 방식을 바꿔 영상을 못 불러오면, 숨은 화면으로 사이트 플레이어가 부른 영상 주소를 잡아 재생 (자막은 없음, TVroom 8819)"
      }
     },
     {
@@ -207,8 +207,8 @@
      "addr": "goodlive-tv.com",
      "link": "https://goodlive-tv.com",
      "state": "ok",
-     "checkedAt": "2026-12-08T08:36:09.471Z",
-     "msg": "목록 3개",
+     "checkedAt": "2026-12-09T00:37:49.445Z",
+     "msg": "목록 4개",
      "since": "",
      "js": "0.1.13",
      "kt": true,
@@ -227,8 +227,8 @@
      "addr": "www.tongtv01.net",
      "link": "https://www.tongtv01.net",
      "state": "ok",
-     "checkedAt": "2026-12-08T08:36:10.118Z",
-     "msg": "목록 2개",
+     "checkedAt": "2026-12-09T00:37:50.126Z",
+     "msg": "목록 4개",
      "since": "",
      "js": "0.1.25",
      "kt": true,
@@ -273,8 +273,8 @@
      "addr": "wfwf553.com",
      "link": "https://wfwf553.com",
      "state": "ok",
-     "checkedAt": "2026-12-08T08:35:24.974Z",
-     "msg": "목록 36개, 회차 133개, 이미지 57장(첫 그림 열림), 연재",
+     "checkedAt": "2026-12-09T00:38:02.484Z",
+     "msg": "목록 36개, 회차 134개, 이미지 52장(첫 그림 열림), 연재",
      "since": "",
      "js": "0.1.97",
      "kt": true,
@@ -293,7 +293,7 @@
      "addr": "blacktoon570.com",
      "link": "https://blacktoon570.com",
      "state": "ok",
-     "checkedAt": "2026-12-08T08:35:20.584Z",
+     "checkedAt": "2026-12-09T00:37:56.387Z",
      "msg": "목록 24개, 회차 221개, 이미지 16장(첫 그림 열림), 완결",
      "since": "",
      "js": "0.4.1",
@@ -313,7 +313,7 @@
      "addr": "007.grtoon.com",
      "link": "https://007.grtoon.com",
      "state": "ok",
-     "checkedAt": "2026-12-08T08:35:51.388Z",
+     "checkedAt": "2026-12-09T00:38:20.642Z",
      "msg": "목록 30개, 회차 277개, 이미지 65장(첫 그림 열림), 연재",
      "since": "",
      "js": "0.1.54",
@@ -333,18 +333,18 @@
      "addr": "www.goodtoon015.com",
      "link": "https://www.goodtoon015.com",
      "state": "ok",
-     "checkedAt": "2026-12-08T08:35:16.048Z",
+     "checkedAt": "2026-12-09T00:37:53.145Z",
      "msg": "목록 63개, 회차 252개, 이미지 14장(첫 그림 열림), 연재",
      "since": "",
-     "js": "0.3.91",
+     "js": "0.3.92",
      "kt": true,
      "source": "안내: goodtoon.top",
      "indirect": false,
      "phone": null,
-     "addrSince": "2026-12-03T22:18:10.769Z",
+     "addrSince": "2026-12-09T00:37:45.538Z",
      "note": {
-      "d": "2026-12-08",
-      "t": "기본 주소 www.goodtoon015.com 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
+      "d": "2026-12-09",
+      "t": "기본 주소 www.goodtoon015.com 로 자동 변경"
      }
     },
     {
@@ -353,8 +353,8 @@
      "addr": "014.toonkor.net",
      "link": "https://014.toonkor.net",
      "state": "ok",
-     "checkedAt": "2026-12-08T08:35:46.237Z",
-     "msg": "목록 30개, 회차 145개, 이미지 2장(첫 그림 열림), 완결",
+     "checkedAt": "2026-12-09T00:38:15.424Z",
+     "msg": "목록 30개, 회차 320개, 이미지 100장(첫 그림 열림), 연재",
      "since": "",
      "js": "0.1.99",
      "kt": true,
@@ -373,7 +373,7 @@
      "addr": "mtoon178.asia",
      "link": "https://mtoon178.asia",
      "state": "ok",
-     "checkedAt": "2026-12-09T00:22:36.485Z",
+     "checkedAt": "2026-12-09T00:52:40.342Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.59",
@@ -393,7 +393,7 @@
      "addr": "update.spotv24.com",
      "link": "https://update.spotv24.com",
      "state": "ok",
-     "checkedAt": "2026-12-08T08:35:23.411Z",
+     "checkedAt": "2026-12-09T00:38:00.536Z",
      "msg": "목록 101개, 회차 318개, 이미지 25장(첫 그림 열림), 상태 미확인",
      "since": "",
      "js": "0.3.84",
@@ -413,7 +413,7 @@
      "addr": "newxtoon5.com",
      "link": "https://newxtoon5.com",
      "state": "ok",
-     "checkedAt": "2026-12-09T00:22:36.770Z",
+     "checkedAt": "2026-12-09T00:52:40.581Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.3.87",
@@ -433,7 +433,7 @@
      "addr": "comic.naver.com",
      "link": "https://comic.naver.com",
      "state": "ok",
-     "checkedAt": "2026-12-09T00:22:37.258Z",
+     "checkedAt": "2026-12-09T00:52:40.953Z",
      "msg": "서버 응답 (HTTP 302)",
      "since": "",
      "js": "0.1.38",
@@ -453,8 +453,8 @@
      "addr": "021.bookkor.com",
      "link": "https://021.bookkor.com",
      "state": "ok",
-     "checkedAt": "2026-12-08T08:35:43.998Z",
-     "msg": "목록 10개, 회차 1999개, 본문 5498자, 연재",
+     "checkedAt": "2026-12-09T00:38:13.629Z",
+     "msg": "목록 10개, 회차 2005개, 본문 5371자, 연재",
      "since": "",
      "js": "0.1.76",
      "kt": true,
@@ -473,7 +473,7 @@
      "addr": "toki39.com",
      "link": "https://toki39.com",
      "state": "ok",
-     "checkedAt": "2026-12-09T00:22:37.337Z",
+     "checkedAt": "2026-12-09T00:52:41.010Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.19",
@@ -493,7 +493,7 @@
      "addr": "mangadex.org",
      "link": "https://mangadex.org",
      "state": "ok",
-     "checkedAt": "2026-12-09T00:22:37.451Z",
+     "checkedAt": "2026-12-09T00:52:41.201Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.4",
