@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T00:52:36.681Z",
+ "generatedAt": "2026-12-10T02:52:38.464Z",
  "runs": {
   "anime": "2026-12-10T00:37:55.513Z",
   "webtoon": "2026-12-10T00:38:37.946Z"
@@ -83,14 +83,18 @@
      "addr": "k13.kotbc2.com",
      "link": "https://k13.kotbc2.com",
      "state": "ok",
-     "checkedAt": "2026-12-10T00:52:34.627Z",
-     "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
+     "checkedAt": "2026-12-10T02:37:57.750Z",
+     "msg": "휴대폰 확인 · 진짜 화면 받음",
      "since": "",
      "js": "0.1.28",
      "kt": false,
      "source": "안내: korsite.net",
-     "indirect": true,
-     "phone": null,
+     "indirect": false,
+     "phone": {
+      "at": "2026-12-10T02:37:57.750Z",
+      "ok": true,
+      "msg": "진짜 화면 받음"
+     },
      "addrSince": "2026-12-10",
      "note": {
       "d": "2026-12-10",
@@ -127,7 +131,7 @@
      "addr": "a101.ohli24.net",
      "link": "https://a101.ohli24.net",
      "state": "ok",
-     "checkedAt": "2026-12-10T00:52:34.749Z",
+     "checkedAt": "2026-12-10T02:52:36.738Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.31",
@@ -147,7 +151,7 @@
      "addr": "a101.aniweek.com",
      "link": "https://a101.aniweek.com",
      "state": "ok",
-     "checkedAt": "2026-12-10T00:52:34.824Z",
+     "checkedAt": "2026-12-10T02:52:36.850Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.7",
@@ -187,7 +191,7 @@
      "addr": "www.aniya24.com",
      "link": "https://www.aniya24.com",
      "state": "ok",
-     "checkedAt": "2026-12-10T00:52:34.920Z",
+     "checkedAt": "2026-12-10T02:52:36.977Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "",
@@ -350,8 +354,8 @@
     {
      "key": "toonkor",
      "name": "툰코",
-     "addr": "014.toonkor.net",
-     "link": "https://014.toonkor.net",
+     "addr": "015.toonkor.net",
+     "link": "https://015.toonkor.net",
      "state": "ok",
      "checkedAt": "2026-12-10T00:38:31.991Z",
      "msg": "목록 30개, 회차 335개, 이미지 71장(첫 그림 열림), 연재",
@@ -363,8 +367,8 @@
      "phone": null,
      "addrSince": "2026-12-07T04:36:25.015Z",
      "note": {
-      "d": "2026-12-07",
-      "t": "기본 주소 014.toonkor.net 로 자동 변경"
+      "d": "2026-12-10",
+      "t": "기본 주소 015.toonkor.net 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
      }
     },
     {
@@ -373,7 +377,7 @@
      "addr": "mtoon178.asia",
      "link": "https://mtoon178.asia",
      "state": "ok",
-     "checkedAt": "2026-12-10T00:52:35.102Z",
+     "checkedAt": "2026-12-10T02:52:37.242Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.59",
@@ -413,7 +417,7 @@
      "addr": "newxtoon5.com",
      "link": "https://newxtoon5.com",
      "state": "ok",
-     "checkedAt": "2026-12-10T00:52:35.584Z",
+     "checkedAt": "2026-12-10T02:52:37.611Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.3.87",
@@ -433,7 +437,7 @@
      "addr": "comic.naver.com",
      "link": "https://comic.naver.com",
      "state": "ok",
-     "checkedAt": "2026-12-10T00:52:36.330Z",
+     "checkedAt": "2026-12-10T02:52:38.293Z",
      "msg": "서버 응답 (HTTP 302)",
      "since": "",
      "js": "0.1.38",
@@ -450,8 +454,8 @@
     {
      "key": "bookkor",
      "name": "북코 소설",
-     "addr": "021.bookkor.com",
-     "link": "https://021.bookkor.com",
+     "addr": "022.bookkor.com",
+     "link": "https://022.bookkor.com",
      "state": "ok",
      "checkedAt": "2026-12-10T00:38:30.637Z",
      "msg": "목록 10개, 회차 2005개, 본문 5371자, 연재",
@@ -463,8 +467,8 @@
      "phone": null,
      "addrSince": "2026-12-07T04:36:24.604Z",
      "note": {
-      "d": "2026-12-07",
-      "t": "기본 주소 021.bookkor.com 로 자동 변경"
+      "d": "2026-12-10",
+      "t": "기본 주소 022.bookkor.com 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
      }
     },
     {
@@ -473,7 +477,7 @@
      "addr": "toki39.com",
      "link": "https://toki39.com",
      "state": "ok",
-     "checkedAt": "2026-12-10T00:52:36.426Z",
+     "checkedAt": "2026-12-10T02:52:38.389Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.19",
@@ -493,7 +497,7 @@
      "addr": "mangadex.org",
      "link": "https://mangadex.org",
      "state": "ok",
-     "checkedAt": "2026-12-10T00:52:36.681Z",
+     "checkedAt": "2026-12-10T02:52:38.463Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.4",
