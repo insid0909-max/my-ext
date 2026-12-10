@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T15:22:38.877Z",
+ "generatedAt": "2026-12-10T18:52:37.943Z",
  "runs": {
   "anime": "2026-12-10T11:34:29.105Z",
   "webtoon": "2026-12-10T11:34:18.743Z"
@@ -131,7 +131,7 @@
      "addr": "a101.ohli24.net",
      "link": "https://a101.ohli24.net",
      "state": "ok",
-     "checkedAt": "2026-12-10T15:22:36.870Z",
+     "checkedAt": "2026-12-10T18:52:36.572Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.31",
@@ -195,7 +195,7 @@
      "addr": "www.aniya24.com",
      "link": "https://www.aniya24.com",
      "state": "ok",
-     "checkedAt": "2026-12-10T15:22:36.956Z",
+     "checkedAt": "2026-12-10T18:52:36.700Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "",
@@ -298,8 +298,8 @@
     {
      "key": "blacktoon",
      "name": "블랙툰",
-     "addr": "blacktoon570.com",
-     "link": "https://blacktoon570.com",
+     "addr": "blacktoon571.com",
+     "link": "https://blacktoon571.com",
      "state": "ok",
      "checkedAt": "2026-12-10T11:33:55.913Z",
      "msg": "목록 24개, 회차 221개, 이미지 16장(첫 그림 열림), 완결",
@@ -311,8 +311,8 @@
      "phone": null,
      "addrSince": "2026-12-07T00:37:46.285Z",
      "note": {
-      "d": "2026-12-07",
-      "t": "망가요미 0.4.1: 작품을 열어 회차가 뜨면서 표지가 빈 화면이 되던 것 — 상세 화면도 목록과 같은 서버로 표지 주소를 만듦"
+      "d": "2026-12-11",
+      "t": "기본 주소 blacktoon571.com 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
      }
     },
     {
@@ -381,7 +381,7 @@
      "addr": "mtoon178.asia",
      "link": "https://mtoon178.asia",
      "state": "ok",
-     "checkedAt": "2026-12-10T15:22:37.052Z",
+     "checkedAt": "2026-12-10T18:52:36.958Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.59",
@@ -421,7 +421,7 @@
      "addr": "newxtoon5.com",
      "link": "https://newxtoon5.com",
      "state": "ok",
-     "checkedAt": "2026-12-10T15:22:37.488Z",
+     "checkedAt": "2026-12-10T18:52:37.202Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.3.87",
@@ -441,7 +441,7 @@
      "addr": "comic.naver.com",
      "link": "https://comic.naver.com",
      "state": "ok",
-     "checkedAt": "2026-12-10T15:22:38.112Z",
+     "checkedAt": "2026-12-10T18:52:37.769Z",
      "msg": "서버 응답 (HTTP 302)",
      "since": "",
      "js": "0.1.38",
@@ -481,7 +481,7 @@
      "addr": "toki39.com",
      "link": "https://toki39.com",
      "state": "ok",
-     "checkedAt": "2026-12-10T15:22:38.193Z",
+     "checkedAt": "2026-12-10T18:52:37.879Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.19",
@@ -501,7 +501,7 @@
      "addr": "mangadex.org",
      "link": "https://mangadex.org",
      "state": "ok",
-     "checkedAt": "2026-12-10T15:22:38.876Z",
+     "checkedAt": "2026-12-10T18:52:37.943Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.4",
