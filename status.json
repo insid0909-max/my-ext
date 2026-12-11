@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T12:22:36.974Z",
+ "generatedAt": "2026-12-11T14:22:41.676Z",
  "runs": {
   "anime": "2026-12-11T12:20:16.605Z",
   "webtoon": "2026-12-11T12:20:26.290Z"
@@ -60,8 +60,8 @@
     {
      "key": "tvwiki",
      "name": "티비위키",
-     "addr": "tvwiki76.net",
-     "link": "https://tvwiki76.net",
+     "addr": "tvwiki77.net",
+     "link": "https://tvwiki77.net",
      "state": "ok",
      "checkedAt": "2026-12-11T12:20:13.881Z",
      "msg": "목록 30개, 회차 828개, 연재",
@@ -74,7 +74,7 @@
      "addrSince": "2026-12-11",
      "note": {
       "d": "2026-12-11",
-      "t": "기본 주소 tvwiki76.net 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
+      "t": "기본 주소 tvwiki77.net 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
      }
     },
     {
@@ -131,7 +131,7 @@
      "addr": "a101.ohli24.net",
      "link": "https://a101.ohli24.net",
      "state": "ok",
-     "checkedAt": "2026-12-11T12:22:35.595Z",
+     "checkedAt": "2026-12-11T14:22:40.572Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.31",
@@ -195,7 +195,7 @@
      "addr": "www.aniya24.com",
      "link": "https://www.aniya24.com",
      "state": "ok",
-     "checkedAt": "2026-12-11T12:22:35.693Z",
+     "checkedAt": "2026-12-11T14:22:40.643Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "",
@@ -381,7 +381,7 @@
      "addr": "mtoon183.asia",
      "link": "https://mtoon183.asia",
      "state": "ok",
-     "checkedAt": "2026-12-11T12:22:35.896Z",
+     "checkedAt": "2026-12-11T14:22:40.745Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.61",
@@ -421,7 +421,7 @@
      "addr": "newxtoon5.com",
      "link": "https://newxtoon5.com",
      "state": "ok",
-     "checkedAt": "2026-12-11T12:22:36.212Z",
+     "checkedAt": "2026-12-11T14:22:40.922Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.3.87",
@@ -441,7 +441,7 @@
      "addr": "comic.naver.com",
      "link": "https://comic.naver.com",
      "state": "ok",
-     "checkedAt": "2026-12-11T12:22:36.810Z",
+     "checkedAt": "2026-12-11T14:22:41.377Z",
      "msg": "서버 응답 (HTTP 302)",
      "since": "",
      "js": "0.1.38",
@@ -481,7 +481,7 @@
      "addr": "toki39.com",
      "link": "https://toki39.com",
      "state": "ok",
-     "checkedAt": "2026-12-11T12:22:36.905Z",
+     "checkedAt": "2026-12-11T14:22:41.468Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.19",
@@ -501,7 +501,7 @@
      "addr": "mangadex.org",
      "link": "https://mangadex.org",
      "state": "ok",
-     "checkedAt": "2026-12-11T12:22:36.974Z",
+     "checkedAt": "2026-12-11T14:22:41.676Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.4",
