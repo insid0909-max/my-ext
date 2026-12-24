@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-24T08:52:24.168Z",
+ "generatedAt": "2026-12-24T23:22:41.589Z",
  "runs": {
   "anime": "2026-12-24T00:38:40.523Z",
-  "webtoon": "2026-12-24T03:42:28.050Z"
+  "webtoon": ""
  },
  "groups": [
   {
@@ -60,21 +60,21 @@
     {
      "key": "tvwiki",
      "name": "티비위키",
-     "addr": "tvwiki80.net",
-     "link": "https://tvwiki80.net",
+     "addr": "tvwiki27.site",
+     "link": "https://tvwiki27.site",
      "state": "ok",
      "checkedAt": "2026-12-24T00:38:38.331Z",
      "msg": "목록 30개, 회차 830개, 연재",
      "since": "",
-     "js": "1.0.32",
+     "js": "1.0.33",
      "kt": true,
      "source": "안내: tvwiki.store · 텔레그램 tvwiki_link",
      "indirect": false,
      "phone": null,
-     "addrSince": "2026-12-17",
+     "addrSince": "2026-12-25",
      "note": {
-      "d": "2026-12-17",
-      "t": "기본 주소 tvwiki80.net 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
+      "d": "2026-12-25",
+      "t": "사이트 주소가 tvwiki27.site 로 바뀌어(.net → .site) 재생이 안 되던 것 고침 · 새 주소를 검색창에 붙여 넣기 고침 (망가요미 1.0.33·TVroom 8822)"
      }
     },
     {
@@ -155,7 +155,7 @@
      "addr": "a101.aniweek.com",
      "link": "https://a101.aniweek.com",
      "state": "ok",
-     "checkedAt": "2026-12-24T08:52:22.498Z",
+     "checkedAt": "2026-12-24T23:22:40.268Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.7",
@@ -195,7 +195,7 @@
      "addr": "www.aniya24.com",
      "link": "https://www.aniya24.com",
      "state": "ok",
-     "checkedAt": "2026-12-24T08:52:22.585Z",
+     "checkedAt": "2026-12-24T23:22:40.354Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "",
@@ -286,14 +286,11 @@
      "since": "",
      "js": "0.1.101",
      "kt": true,
-     "source": "안내: 텔레그램 wfwf_999",
+     "source": "",
      "indirect": false,
      "phone": null,
      "addrSince": "2026-12-23T00:38:15.448Z",
-     "note": {
-      "d": "2026-12-23",
-      "t": "기본 주소 wfwf565.com 로 자동 변경"
-     }
+     "note": null
     },
     {
      "key": "blacktoon",
@@ -306,14 +303,11 @@
      "since": "",
      "js": "0.4.2",
      "kt": true,
-     "source": "안내: notice.blacktoongo.com",
+     "source": "",
      "indirect": false,
      "phone": null,
      "addrSince": "2026-12-11T00:37:47.758Z",
-     "note": {
-      "d": "2026-12-11",
-      "t": "기본 주소 blacktoon571.com 로 자동 변경"
-     }
+     "note": null
     },
     {
      "key": "goraetoon",
@@ -326,14 +320,11 @@
      "since": "",
      "js": "0.1.56",
      "kt": true,
-     "source": "안내: goraetoonurl.com",
+     "source": "",
      "indirect": false,
      "phone": null,
      "addrSince": "2026-12-22T00:38:24.044Z",
-     "note": {
-      "d": "2026-12-22",
-      "t": "기본 주소 009.grtoon.com 로 자동 변경"
-     }
+     "note": null
     },
     {
      "key": "goodtoon",
@@ -344,16 +335,13 @@
      "checkedAt": "2026-12-24T03:42:13.064Z",
      "msg": "목록 63개, 회차 190개, 이미지 90장(첫 그림 열림), 연재",
      "since": "",
-     "js": "0.3.95",
+     "js": "0.3.96",
      "kt": true,
-     "source": "안내: goodtoon.top",
+     "source": "",
      "indirect": false,
      "phone": null,
      "addrSince": "2026-12-23T00:38:14.416Z",
-     "note": {
-      "d": "2026-12-23",
-      "t": "기본 주소 www.goodtoon018.com 로 자동 변경"
-     }
+     "note": null
     },
     {
      "key": "toonkor",
@@ -366,14 +354,11 @@
      "since": "",
      "js": "0.1.104",
      "kt": true,
-     "source": "안내: toonkor.site",
+     "source": "",
      "indirect": false,
      "phone": null,
      "addrSince": "2026-12-22T04:12:47.568Z",
-     "note": {
-      "d": "2026-12-22",
-      "t": "기본 주소 019.toonkor.net 로 자동 변경"
-     }
+     "note": null
     },
     {
      "key": "mtoon",
@@ -381,19 +366,16 @@
      "addr": "mtoon189.asia",
      "link": "https://mtoon189.asia",
      "state": "ok",
-     "checkedAt": "2026-12-24T08:52:22.751Z",
+     "checkedAt": "2026-12-24T23:22:40.503Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.63",
      "kt": true,
-     "source": "감시 작업 번호 확인",
+     "source": "",
      "indirect": true,
      "phone": null,
      "addrSince": "2026-12-24T00:38:00.125Z",
-     "note": {
-      "d": "2026-12-24",
-      "t": "기본 주소 mtoon189.asia 로 자동 변경"
-     }
+     "note": null
     },
     {
      "key": "toon11",
@@ -410,10 +392,7 @@
      "indirect": false,
      "phone": null,
      "addrSince": "2026-11-03",
-     "note": {
-      "d": "2026-12-06",
-      "t": "필터 맨 위 📝 업데이트 내역을 최근 3개까지 보여 줌 · 애니요미 전용 내역 페이지(애니요미업데이트내역.md)"
-     }
+     "note": null
     },
     {
      "key": "newxtoon",
@@ -421,19 +400,16 @@
      "addr": "newxtoon5.com",
      "link": "https://newxtoon5.com",
      "state": "ok",
-     "checkedAt": "2026-12-24T08:52:23.142Z",
+     "checkedAt": "2026-12-24T23:22:40.821Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.3.87",
      "kt": true,
-     "source": "안내: 뉴엑스툰.com",
+     "source": "",
      "indirect": true,
      "phone": null,
      "addrSince": "2026-11-24T06:07:17.593Z",
-     "note": {
-      "d": "2026-12-06",
-      "t": "필터 맨 위 📝 업데이트 내역을 최근 3개까지 보여 줌 · 애니요미 전용 내역 페이지(애니요미업데이트내역.md)"
-     }
+     "note": null
     },
     {
      "key": "naverwebtoon",
@@ -441,7 +417,7 @@
      "addr": "comic.naver.com",
      "link": "https://comic.naver.com",
      "state": "ok",
-     "checkedAt": "2026-12-24T08:52:23.856Z",
+     "checkedAt": "2026-12-24T23:22:41.406Z",
      "msg": "서버 응답 (HTTP 302)",
      "since": "",
      "js": "0.1.38",
@@ -450,10 +426,7 @@
      "indirect": true,
      "phone": null,
      "addrSince": "",
-     "note": {
-      "d": "2026-12-06",
-      "t": "필터 맨 위 📝 업데이트 내역을 최근 3개까지 보여 줌 · 애니요미 전용 내역 페이지(애니요미업데이트내역.md)"
-     }
+     "note": null
     },
     {
      "key": "bookkor",
@@ -466,14 +439,11 @@
      "since": "",
      "js": "0.1.82",
      "kt": true,
-     "source": "안내: korsite.net",
+     "source": "",
      "indirect": false,
      "phone": null,
      "addrSince": "2026-12-23T03:38:55.999Z",
-     "note": {
-      "d": "2026-12-22",
-      "t": "기본 주소 026.bookkor.com 로 자동 변경"
-     }
+     "note": null
     },
     {
      "key": "tokinovel",
@@ -481,7 +451,7 @@
      "addr": "toki45.com",
      "link": "https://toki45.com",
      "state": "ok",
-     "checkedAt": "2026-12-24T08:52:23.961Z",
+     "checkedAt": "2026-12-24T23:22:41.503Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.19",
@@ -490,10 +460,7 @@
      "indirect": true,
      "phone": null,
      "addrSince": "2026-12-24",
-     "note": {
-      "d": "2026-12-24",
-      "t": "기본 주소 toki45.com 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
-     }
+     "note": null
     },
     {
      "key": "mangadex",
@@ -501,7 +468,7 @@
      "addr": "mangadex.org",
      "link": "https://mangadex.org",
      "state": "ok",
-     "checkedAt": "2026-12-24T08:52:24.168Z",
+     "checkedAt": "2026-12-24T23:22:41.589Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.4",
@@ -510,10 +477,7 @@
      "indirect": true,
      "phone": null,
      "addrSince": "",
-     "note": {
-      "d": "2026-12-01",
-      "t": "망가요미 0.1.4: 개발자 확인용 — 목록·작품·그림이 3초를 넘기면 단계별 시간(사이트·주소 확인·웹뷰)을 기록해 느린 곳을 찾음(화면은 그대로)"
-     }
+     "note": null
     }
    ]
   }
