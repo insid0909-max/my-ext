@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-27T20:52:56.367Z",
+ "generatedAt": "2026-12-27T23:22:42.804Z",
  "runs": {
   "anime": "2026-12-27T00:38:26.427Z",
-  "webtoon": "2026-12-27T02:51:26.845Z"
+  "webtoon": ""
  },
  "groups": [
   {
@@ -15,7 +15,7 @@
      "addr": "tvchak208.com",
      "link": "https://tvchak208.com",
      "state": "ok",
-     "checkedAt": "2026-12-27T20:52:53.537Z",
+     "checkedAt": "2026-12-27T23:22:41.082Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.70",
@@ -103,7 +103,7 @@
      "addr": "anilife01.tv",
      "link": "https://anilife01.tv",
      "state": "ok",
-     "checkedAt": "2026-12-27T20:52:54.147Z",
+     "checkedAt": "2026-12-27T23:22:41.730Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.30",
@@ -123,7 +123,7 @@
      "addr": "a102.ohli24.net",
      "link": "https://a102.ohli24.net",
      "state": "ok",
-     "checkedAt": "2026-12-27T20:52:54.206Z",
+     "checkedAt": "2026-12-27T23:22:41.842Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.31",
@@ -147,7 +147,7 @@
      "addr": "a101.aniweek.com",
      "link": "https://a101.aniweek.com",
      "state": "ok",
-     "checkedAt": "2026-12-27T20:52:54.305Z",
+     "checkedAt": "2026-12-27T23:22:41.954Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.7",
@@ -187,7 +187,7 @@
      "addr": "www.aniya24.com",
      "link": "https://www.aniya24.com",
      "state": "ok",
-     "checkedAt": "2026-12-27T20:52:54.404Z",
+     "checkedAt": "2026-12-27T23:22:42.069Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "",
@@ -270,162 +270,138 @@
     {
      "key": "wolftoon",
      "name": "늑대닷컴",
-     "addr": "wfwf567.com",
-     "link": "https://wfwf567.com",
-     "state": "ok",
-     "checkedAt": "2026-12-27T02:51:18.473Z",
-     "msg": "목록 36개, 회차 138개, 이미지 59장(첫 그림 열림), 연재",
+     "addr": "—",
+     "link": "",
+     "state": "none",
+     "checkedAt": "",
+     "msg": "",
      "since": "",
      "js": "0.1.102",
      "kt": true,
-     "source": "안내: 텔레그램 wfwf_999",
+     "source": "",
      "indirect": false,
      "phone": null,
-     "addrSince": "2026-12-27T02:51:03.573Z",
-     "note": {
-      "d": "2026-12-27",
-      "t": "기본 주소 wfwf567.com 로 자동 변경"
-     }
+     "addrSince": "",
+     "note": null
     },
     {
      "key": "blacktoon",
      "name": "블랙툰",
-     "addr": "blacktoon571.com",
-     "link": "https://blacktoon571.com",
-     "state": "ok",
-     "checkedAt": "2026-12-27T02:51:14.331Z",
-     "msg": "목록 24개, 회차 221개, 이미지 16장(첫 그림 열림), 완결",
+     "addr": "—",
+     "link": "",
+     "state": "none",
+     "checkedAt": "",
+     "msg": "",
      "since": "",
      "js": "0.4.2",
      "kt": true,
-     "source": "안내: notice.blacktoongo.com",
+     "source": "",
      "indirect": false,
      "phone": null,
-     "addrSince": "2026-12-11T00:37:47.758Z",
-     "note": {
-      "d": "2026-12-11",
-      "t": "기본 주소 blacktoon571.com 로 자동 변경"
-     }
+     "addrSince": "",
+     "note": null
     },
     {
      "key": "goraetoon",
      "name": "고래툰",
-     "addr": "010.grtoon.com",
-     "link": "https://010.grtoon.com",
-     "state": "ok",
-     "checkedAt": "2026-12-27T02:51:26.844Z",
-     "msg": "목록 30개, 회차 139개, 이미지 191장(첫 그림 열림), 연재",
+     "addr": "—",
+     "link": "",
+     "state": "none",
+     "checkedAt": "",
+     "msg": "",
      "since": "",
      "js": "0.1.57",
      "kt": true,
-     "source": "안내: goraetoonurl.com",
+     "source": "",
      "indirect": false,
      "phone": null,
-     "addrSince": "2026-12-26T00:37:54.957Z",
-     "note": {
-      "d": "2026-12-26",
-      "t": "기본 주소 010.grtoon.com 로 자동 변경"
-     }
+     "addrSince": "",
+     "note": null
     },
     {
      "key": "goodtoon",
      "name": "굿툰",
-     "addr": "www.goodtoon018.com",
-     "link": "https://www.goodtoon018.com",
-     "state": "ok",
-     "checkedAt": "2026-12-27T02:51:11.680Z",
-     "msg": "목록 63개, 회차 190개, 이미지 90장(첫 그림 열림), 연재",
+     "addr": "—",
+     "link": "",
+     "state": "none",
+     "checkedAt": "",
+     "msg": "",
      "since": "",
      "js": "0.3.96",
      "kt": true,
-     "source": "안내: goodtoon.top",
+     "source": "",
      "indirect": false,
      "phone": null,
-     "addrSince": "2026-12-23T00:38:14.416Z",
-     "note": {
-      "d": "2026-12-25",
-      "t": "망가요미 0.3.96: 목록 첫 화면이 1초쯤 늦던 것 줄임 — 점검 상태·업데이트 내역을 목록과 동시에 받음"
-     }
+     "addrSince": "",
+     "note": null
     },
     {
      "key": "toonkor",
      "name": "툰코",
-     "addr": "020.toonkor.net",
-     "link": "https://020.toonkor.net",
-     "state": "ok",
-     "checkedAt": "2026-12-27T02:51:21.786Z",
-     "msg": "목록 30개, 회차 844개, 이미지 72장(첫 그림 열림), 연재",
+     "addr": "—",
+     "link": "",
+     "state": "none",
+     "checkedAt": "",
+     "msg": "",
      "since": "",
      "js": "0.1.106",
      "kt": true,
-     "source": "안내: toonkor.site",
+     "source": "",
      "indirect": false,
      "phone": null,
-     "addrSince": "2026-12-25T03:22:36.329Z",
-     "note": {
-      "d": "2026-12-27",
-      "t": "회차 몇 장 뒤부터 툰코 안내 그림이 나오던 것 — 회차 화면도 휴대폰의 실제 브라우저 이름으로 받게 맞춤 (확인 중)"
-     }
+     "addrSince": "",
+     "note": null
     },
     {
      "key": "mtoon",
      "name": "머니툰",
-     "addr": "mtoon190.asia",
-     "link": "https://mtoon190.asia",
-     "state": "ok",
-     "checkedAt": "2026-12-27T20:52:55.294Z",
-     "msg": "사이트가 열림 (HTTP 200)",
+     "addr": "—",
+     "link": "",
+     "state": "none",
+     "checkedAt": "",
+     "msg": "",
      "since": "",
      "js": "0.1.64",
      "kt": true,
-     "source": "감시 작업 번호 확인",
-     "indirect": true,
+     "source": "",
+     "indirect": false,
      "phone": null,
-     "addrSince": "2026-12-27T00:38:09.424Z",
-     "note": {
-      "d": "2026-12-27",
-      "t": "회차를 내릴 때 그림이 늦게 뜨던 것 — 앞쪽 그림 12장을 동시에 미리 받아 둠"
-     }
+     "addrSince": "",
+     "note": null
     },
     {
      "key": "toon11",
      "name": "11툰",
-     "addr": "update.spotv24.com",
-     "link": "https://update.spotv24.com",
-     "state": "ok",
-     "checkedAt": "2026-12-27T02:51:17.214Z",
-     "msg": "목록 101개, 회차 319개, 이미지 21장(첫 그림 열림), 상태 미확인",
+     "addr": "—",
+     "link": "",
+     "state": "none",
+     "checkedAt": "",
+     "msg": "",
      "since": "",
      "js": "0.3.84",
      "kt": true,
      "source": "",
      "indirect": false,
      "phone": null,
-     "addrSince": "2026-11-03",
-     "note": {
-      "d": "2026-12-06",
-      "t": "필터 맨 위 📝 업데이트 내역을 최근 3개까지 보여 줌 · 애니요미 전용 내역 페이지(애니요미업데이트내역.md)"
-     }
+     "addrSince": "",
+     "note": null
     },
     {
      "key": "newxtoon",
      "name": "뉴엑스툰",
-     "addr": "newxtoon5.com",
-     "link": "https://newxtoon5.com",
-     "state": "ok",
-     "checkedAt": "2026-12-27T20:52:55.488Z",
-     "msg": "사이트가 열림 (HTTP 200)",
+     "addr": "—",
+     "link": "",
+     "state": "abroad",
+     "checkedAt": "",
+     "msg": "",
      "since": "",
      "js": "0.3.87",
      "kt": true,
-     "source": "안내: 뉴엑스툰.com",
-     "indirect": true,
+     "source": "",
+     "indirect": false,
      "phone": null,
-     "addrSince": "2026-11-24T06:07:17.593Z",
-     "note": {
-      "d": "2026-12-06",
-      "t": "필터 맨 위 📝 업데이트 내역을 최근 3개까지 보여 줌 · 애니요미 전용 내역 페이지(애니요미업데이트내역.md)"
-     }
+     "addrSince": "",
+     "note": null
     },
     {
      "key": "naverwebtoon",
@@ -433,7 +409,7 @@
      "addr": "comic.naver.com",
      "link": "https://comic.naver.com",
      "state": "ok",
-     "checkedAt": "2026-12-27T20:52:56.098Z",
+     "checkedAt": "2026-12-27T23:22:42.726Z",
      "msg": "서버 응답 (HTTP 302)",
      "since": "",
      "js": "0.1.38",
@@ -442,50 +418,41 @@
      "indirect": true,
      "phone": null,
      "addrSince": "",
-     "note": {
-      "d": "2026-12-06",
-      "t": "필터 맨 위 📝 업데이트 내역을 최근 3개까지 보여 줌 · 애니요미 전용 내역 페이지(애니요미업데이트내역.md)"
-     }
+     "note": null
     },
     {
      "key": "bookkor",
      "name": "북코 소설",
-     "addr": "027.bookkor.com",
-     "link": "https://027.bookkor.com",
-     "state": "bad",
-     "checkedAt": "2026-12-27T02:51:19.924Z",
-     "msg": "🛡 북코가 사람 확인 화면(그림 고르기)을 띄웠어요. 오른쪽 위 지구본(웹뷰)으로 열어 그림을 골라 통과한 뒤, 몇 초 있다가 다시 시도해 주세요.",
+     "addr": "—",
+     "link": "",
+     "state": "none",
+     "checkedAt": "",
+     "msg": "",
      "since": "",
      "js": "0.1.85",
      "kt": true,
-     "source": "안내: korsite.net",
+     "source": "",
      "indirect": false,
      "phone": null,
-     "addrSince": "2026-12-25T03:22:35.829Z",
-     "note": {
-      "d": "2026-12-27",
-      "t": "망가요미 0.1.85: 회차의 그림 맞추기 링크가 앱에서 눌리지 않아, 지구본으로 통과하는 순서 안내로 바꿈"
-     }
+     "addrSince": "",
+     "note": null
     },
     {
      "key": "tokinovel",
      "name": "토끼 소설",
-     "addr": "toki45.com",
-     "link": "https://toki45.com",
-     "state": "ok",
-     "checkedAt": "2026-12-27T20:52:56.174Z",
-     "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
+     "addr": "—",
+     "link": "",
+     "state": "abroad",
+     "checkedAt": "",
+     "msg": "",
      "since": "",
      "js": "0.1.19",
      "kt": true,
      "source": "",
-     "indirect": true,
+     "indirect": false,
      "phone": null,
-     "addrSince": "2026-12-24",
-     "note": {
-      "d": "2026-12-24",
-      "t": "기본 주소 toki45.com 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
-     }
+     "addrSince": "",
+     "note": null
     },
     {
      "key": "mangadex",
@@ -493,7 +460,7 @@
      "addr": "mangadex.org",
      "link": "https://mangadex.org",
      "state": "ok",
-     "checkedAt": "2026-12-27T20:52:56.366Z",
+     "checkedAt": "2026-12-27T23:22:42.804Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.4",
@@ -502,10 +469,7 @@
      "indirect": true,
      "phone": null,
      "addrSince": "",
-     "note": {
-      "d": "2026-12-01",
-      "t": "망가요미 0.1.4: 개발자 확인용 — 목록·작품·그림이 3초를 넘기면 단계별 시간(사이트·주소 확인·웹뷰)을 기록해 느린 곳을 찾음(화면은 그대로)"
-     }
+     "note": null
     }
    ]
   }
