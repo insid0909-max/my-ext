@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T04:52:44.732Z",
+ "generatedAt": "2026-12-27T06:22:40.955Z",
  "runs": {
   "anime": "2026-12-27T00:38:26.427Z",
   "webtoon": "2026-12-27T02:51:26.845Z"
@@ -15,7 +15,7 @@
      "addr": "tvchak208.com",
      "link": "https://tvchak208.com",
      "state": "ok",
-     "checkedAt": "2026-12-27T04:52:40.751Z",
+     "checkedAt": "2026-12-27T06:22:37.483Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.70",
@@ -103,7 +103,7 @@
      "addr": "anilife01.tv",
      "link": "https://anilife01.tv",
      "state": "ok",
-     "checkedAt": "2026-12-27T04:52:41.546Z",
+     "checkedAt": "2026-12-27T06:22:38.776Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.30",
@@ -123,7 +123,7 @@
      "addr": "a102.ohli24.net",
      "link": "https://a102.ohli24.net",
      "state": "ok",
-     "checkedAt": "2026-12-27T04:52:41.651Z",
+     "checkedAt": "2026-12-27T06:22:38.819Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.31",
@@ -143,7 +143,7 @@
      "addr": "a101.aniweek.com",
      "link": "https://a101.aniweek.com",
      "state": "ok",
-     "checkedAt": "2026-12-27T04:52:41.771Z",
+     "checkedAt": "2026-12-27T06:22:38.894Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.7",
@@ -183,7 +183,7 @@
      "addr": "www.aniya24.com",
      "link": "https://www.aniya24.com",
      "state": "ok",
-     "checkedAt": "2026-12-27T04:52:41.872Z",
+     "checkedAt": "2026-12-27T06:22:38.957Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "",
@@ -352,15 +352,15 @@
      "checkedAt": "2026-12-27T02:51:21.786Z",
      "msg": "목록 30개, 회차 844개, 이미지 72장(첫 그림 열림), 연재",
      "since": "",
-     "js": "0.1.105",
+     "js": "0.1.106",
      "kt": true,
      "source": "안내: toonkor.site",
      "indirect": false,
      "phone": null,
      "addrSince": "2026-12-25T03:22:36.329Z",
      "note": {
-      "d": "2026-12-25",
-      "t": "기본 주소 020.toonkor.net 로 자동 변경"
+      "d": "2026-12-27",
+      "t": "회차 몇 장 뒤부터 툰코 안내 그림이 나오던 것 — 회차 화면도 휴대폰의 실제 브라우저 이름으로 받게 맞춤 (확인 중)"
      }
     },
     {
@@ -369,7 +369,7 @@
      "addr": "mtoon190.asia",
      "link": "https://mtoon190.asia",
      "state": "ok",
-     "checkedAt": "2026-12-27T04:52:42.762Z",
+     "checkedAt": "2026-12-27T06:22:39.599Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.1.64",
@@ -409,7 +409,7 @@
      "addr": "newxtoon5.com",
      "link": "https://newxtoon5.com",
      "state": "ok",
-     "checkedAt": "2026-12-27T04:52:43.248Z",
+     "checkedAt": "2026-12-27T06:22:39.911Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.3.87",
@@ -429,7 +429,7 @@
      "addr": "comic.naver.com",
      "link": "https://comic.naver.com",
      "state": "ok",
-     "checkedAt": "2026-12-27T04:52:44.223Z",
+     "checkedAt": "2026-12-27T06:22:40.828Z",
      "msg": "서버 응답 (HTTP 302)",
      "since": "",
      "js": "0.1.38",
@@ -459,8 +459,8 @@
      "phone": null,
      "addrSince": "2026-12-25T03:22:35.829Z",
      "note": {
-      "d": "2026-12-25",
-      "t": "기본 주소 027.bookkor.com 로 자동 변경"
+      "d": "2026-12-27",
+      "t": "망가요미 0.1.84: 회차를 열 때 사람 확인(그림 맞추기)이 뜨면 바로 여는 링크를 보여 줌"
      }
     },
     {
@@ -469,7 +469,7 @@
      "addr": "toki45.com",
      "link": "https://toki45.com",
      "state": "ok",
-     "checkedAt": "2026-12-27T04:52:44.355Z",
+     "checkedAt": "2026-12-27T06:22:40.900Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.19",
@@ -489,7 +489,7 @@
      "addr": "mangadex.org",
      "link": "https://mangadex.org",
      "state": "ok",
-     "checkedAt": "2026-12-27T04:52:44.732Z",
+     "checkedAt": "2026-12-27T06:22:40.955Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.4",
