@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T18:52:44.252Z",
+ "generatedAt": "2026-12-28T22:52:42.394Z",
  "runs": {
   "anime": "2026-12-28T00:38:36.844Z",
   "webtoon": "2026-12-28T03:19:02.363Z"
@@ -15,7 +15,7 @@
      "addr": "tvchak208.com",
      "link": "https://tvchak208.com",
      "state": "ok",
-     "checkedAt": "2026-12-28T18:52:41.198Z",
+     "checkedAt": "2026-12-28T22:52:40.504Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.70",
@@ -127,10 +127,10 @@
      "addr": "a102.ohli24.net",
      "link": "https://a102.ohli24.net",
      "state": "ok",
-     "checkedAt": "2026-12-28T18:52:41.320Z",
+     "checkedAt": "2026-12-28T22:52:40.578Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
-     "js": "0.1.31",
+     "js": "0.1.32",
      "kt": true,
      "source": "안내: korsite.net",
      "indirect": true,
@@ -141,8 +141,8 @@
      },
      "addrSince": "2026-12-26",
      "note": {
-      "d": "2026-12-26",
-      "t": "기본 주소 a102.ohli24.net 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
+      "d": "2026-12-29",
+      "t": "사이트 주소가 a102 로 바뀐 뒤 옛 주소(a101)에 머물러 목록이 안 열리던 것(HTTP 451) 고침 — 막히면 주소 목록의 새 주소로 바로 옮김 (망가요미 0.1.32·TVroom 8823)"
      }
     },
     {
@@ -195,7 +195,7 @@
      "addr": "www.aniya24.com",
      "link": "https://www.aniya24.com",
      "state": "ok",
-     "checkedAt": "2026-12-28T18:52:41.444Z",
+     "checkedAt": "2026-12-28T22:52:40.658Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "",
@@ -381,7 +381,7 @@
      "addr": "mtoon190.asia",
      "link": "https://mtoon190.asia",
      "state": "ok",
-     "checkedAt": "2026-12-28T18:52:42.283Z",
+     "checkedAt": "2026-12-28T22:52:40.955Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.1.64",
@@ -411,8 +411,8 @@
      "phone": null,
      "addrSince": "2026-11-03",
      "note": {
-      "d": "2026-12-06",
-      "t": "필터 맨 위 📝 업데이트 내역을 최근 3개까지 보여 줌 · 애니요미 전용 내역 페이지(애니요미업데이트내역.md)"
+      "d": "2026-12-29",
+      "t": "망가요미 0.3.85: 점검 상태·업데이트 내역을 목록과 동시에 받아 첫 화면이 1초쯤 빨라짐"
      }
     },
     {
@@ -421,7 +421,7 @@
      "addr": "newxtoon5.com",
      "link": "https://newxtoon5.com",
      "state": "ok",
-     "checkedAt": "2026-12-28T18:52:43.169Z",
+     "checkedAt": "2026-12-28T22:52:41.364Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.3.87",
@@ -441,7 +441,7 @@
      "addr": "comic.naver.com",
      "link": "https://comic.naver.com",
      "state": "ok",
-     "checkedAt": "2026-12-28T18:52:43.940Z",
+     "checkedAt": "2026-12-28T22:52:42.062Z",
      "msg": "서버 응답 (HTTP 302)",
      "since": "",
      "js": "0.1.38",
@@ -481,7 +481,7 @@
      "addr": "toki45.com",
      "link": "https://toki45.com",
      "state": "ok",
-     "checkedAt": "2026-12-28T18:52:44.120Z",
+     "checkedAt": "2026-12-28T22:52:42.153Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.19",
@@ -501,7 +501,7 @@
      "addr": "mangadex.org",
      "link": "https://mangadex.org",
      "state": "ok",
-     "checkedAt": "2026-12-28T18:52:44.252Z",
+     "checkedAt": "2026-12-28T22:52:42.394Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.4",
