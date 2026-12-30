@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T01:52:40.445Z",
+ "generatedAt": "2026-12-30T02:22:40.968Z",
  "runs": {
   "anime": "2026-12-30T00:38:22.985Z",
   "webtoon": "2026-12-30T00:38:47.732Z"
@@ -131,7 +131,7 @@
      "addr": "a102.ohli24.net",
      "link": "https://a102.ohli24.net",
      "state": "ok",
-     "checkedAt": "2026-12-30T01:52:38.581Z",
+     "checkedAt": "2026-12-30T02:22:39.417Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.32",
@@ -199,7 +199,7 @@
      "addr": "www.aniya24.com",
      "link": "https://www.aniya24.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T01:52:38.686Z",
+     "checkedAt": "2026-12-30T02:22:39.545Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "",
@@ -322,8 +322,8 @@
     {
      "key": "goraetoon",
      "name": "고래툰",
-     "addr": "010.grtoon.com",
-     "link": "https://010.grtoon.com",
+     "addr": "011.grtoon.com",
+     "link": "https://011.grtoon.com",
      "state": "ok",
      "checkedAt": "2026-12-30T00:38:47.731Z",
      "msg": "목록 30개, 회차 195개, 이미지 26장(첫 그림 열림), 연재",
@@ -335,8 +335,8 @@
      "phone": null,
      "addrSince": "2026-12-26T00:37:54.957Z",
      "note": {
-      "d": "2026-12-26",
-      "t": "기본 주소 010.grtoon.com 로 자동 변경"
+      "d": "2026-12-30",
+      "t": "기본 주소 011.grtoon.com 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
      }
     },
     {
@@ -385,7 +385,7 @@
      "addr": "mtoon191.asia",
      "link": "https://mtoon191.asia",
      "state": "ok",
-     "checkedAt": "2026-12-30T01:52:38.950Z",
+     "checkedAt": "2026-12-30T02:22:39.702Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.65",
@@ -425,7 +425,7 @@
      "addr": "newxtoon5.com",
      "link": "https://newxtoon5.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T01:52:39.427Z",
+     "checkedAt": "2026-12-30T02:22:40.081Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.3.87",
@@ -445,7 +445,7 @@
      "addr": "comic.naver.com",
      "link": "https://comic.naver.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T01:52:40.275Z",
+     "checkedAt": "2026-12-30T02:22:40.683Z",
      "msg": "서버 응답 (HTTP 302)",
      "since": "",
      "js": "0.1.38",
@@ -485,7 +485,7 @@
      "addr": "toki45.com",
      "link": "https://toki45.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T01:52:40.349Z",
+     "checkedAt": "2026-12-30T02:22:40.822Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.19",
@@ -505,7 +505,7 @@
      "addr": "mangadex.org",
      "link": "https://mangadex.org",
      "state": "ok",
-     "checkedAt": "2026-12-30T01:52:40.444Z",
+     "checkedAt": "2026-12-30T02:22:40.968Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.4",
