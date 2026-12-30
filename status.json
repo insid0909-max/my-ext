@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T20:22:51.783Z",
+ "generatedAt": "2026-12-30T20:52:42.019Z",
  "runs": {
   "anime": "2026-12-30T00:38:22.985Z",
   "webtoon": "2026-12-30T03:44:02.875Z"
@@ -80,8 +80,8 @@
     {
      "key": "kotbc",
      "name": "코티비씨",
-     "addr": "k18.kotbc2.com",
-     "link": "https://k18.kotbc2.com",
+     "addr": "k19.kotbc2.com",
+     "link": "https://k19.kotbc2.com",
      "state": "ok",
      "checkedAt": "2026-12-28T06:57:24.236Z",
      "msg": "휴대폰 확인 · 진짜 화면 받음",
@@ -95,10 +95,10 @@
       "ok": true,
       "msg": "진짜 화면 받음"
      },
-     "addrSince": "2026-12-28",
+     "addrSince": "2026-12-31",
      "note": {
-      "d": "2026-12-28",
-      "t": "기본 주소 k18.kotbc2.com 로 자동 변경 (안내 페이지, 30분 확인)"
+      "d": "2026-12-31",
+      "t": "기본 주소 k19.kotbc2.com 로 자동 변경 (안내 페이지, 30분 확인)"
      }
     },
     {
@@ -131,7 +131,7 @@
      "addr": "a102.ohli24.net",
      "link": "https://a102.ohli24.net",
      "state": "ok",
-     "checkedAt": "2026-12-30T20:22:50.487Z",
+     "checkedAt": "2026-12-30T20:52:40.004Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.32",
@@ -195,7 +195,7 @@
      "addr": "www.aniya24.com",
      "link": "https://www.aniya24.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T20:22:50.572Z",
+     "checkedAt": "2026-12-30T20:52:40.191Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "",
@@ -381,7 +381,7 @@
      "addr": "mtoon191.asia",
      "link": "https://mtoon191.asia",
      "state": "ok",
-     "checkedAt": "2026-12-30T20:22:50.660Z",
+     "checkedAt": "2026-12-30T20:52:40.446Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.65",
@@ -421,7 +421,7 @@
      "addr": "newxtoon5.com",
      "link": "https://newxtoon5.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T20:22:50.864Z",
+     "checkedAt": "2026-12-30T20:52:40.932Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.3.87",
@@ -441,7 +441,7 @@
      "addr": "comic.naver.com",
      "link": "https://comic.naver.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T20:22:51.410Z",
+     "checkedAt": "2026-12-30T20:52:41.687Z",
      "msg": "서버 응답 (HTTP 302)",
      "since": "",
      "js": "0.1.38",
@@ -481,7 +481,7 @@
      "addr": "toki48.com",
      "link": "https://toki48.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T20:22:51.497Z",
+     "checkedAt": "2026-12-30T20:52:41.892Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.19",
@@ -501,7 +501,7 @@
      "addr": "mangadex.org",
      "link": "https://mangadex.org",
      "state": "ok",
-     "checkedAt": "2026-12-30T20:22:51.783Z",
+     "checkedAt": "2026-12-30T20:52:42.019Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.4",
