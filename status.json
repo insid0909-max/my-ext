@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-30T03:22:41.821Z",
+ "generatedAt": "2026-12-30T03:44:41.178Z",
  "runs": {
   "anime": "2026-12-30T00:38:22.985Z",
-  "webtoon": "2026-12-30T00:38:47.732Z"
+  "webtoon": "2026-12-30T03:44:02.875Z"
  },
  "groups": [
   {
@@ -131,7 +131,7 @@
      "addr": "a102.ohli24.net",
      "link": "https://a102.ohli24.net",
      "state": "ok",
-     "checkedAt": "2026-12-30T03:22:39.913Z",
+     "checkedAt": "2026-12-30T03:44:39.748Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.32",
@@ -199,7 +199,7 @@
      "addr": "www.aniya24.com",
      "link": "https://www.aniya24.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T03:22:40.038Z",
+     "checkedAt": "2026-12-30T03:44:39.809Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "",
@@ -385,7 +385,7 @@
      "addr": "mtoon191.asia",
      "link": "https://mtoon191.asia",
      "state": "ok",
-     "checkedAt": "2026-12-30T03:22:40.201Z",
+     "checkedAt": "2026-12-30T03:44:39.925Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.65",
@@ -425,7 +425,7 @@
      "addr": "newxtoon5.com",
      "link": "https://newxtoon5.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T03:22:40.638Z",
+     "checkedAt": "2026-12-30T03:44:40.243Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.3.87",
@@ -445,7 +445,7 @@
      "addr": "comic.naver.com",
      "link": "https://comic.naver.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T03:22:41.465Z",
+     "checkedAt": "2026-12-30T03:44:41.058Z",
      "msg": "서버 응답 (HTTP 302)",
      "since": "",
      "js": "0.1.38",
@@ -485,7 +485,7 @@
      "addr": "toki45.com",
      "link": "https://toki45.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T03:22:41.584Z",
+     "checkedAt": "2026-12-30T03:44:41.123Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.19",
@@ -505,7 +505,7 @@
      "addr": "mangadex.org",
      "link": "https://mangadex.org",
      "state": "ok",
-     "checkedAt": "2026-12-30T03:22:41.821Z",
+     "checkedAt": "2026-12-30T03:44:41.178Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.4",
