@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T02:52:41.527Z",
+ "generatedAt": "2026-12-30T03:22:41.821Z",
  "runs": {
   "anime": "2026-12-30T00:38:22.985Z",
   "webtoon": "2026-12-30T00:38:47.732Z"
@@ -36,8 +36,8 @@
     {
      "key": "hoohootv",
      "name": "후후티비",
-     "addr": "aje.hoohootv483.xyz",
-     "link": "https://aje.hoohootv483.xyz",
+     "addr": "ajf.hoohootv483.xyz",
+     "link": "https://ajf.hoohootv483.xyz",
      "state": "ok",
      "checkedAt": "2026-12-29T07:31:03.608Z",
      "msg": "휴대폰 확인 · 진짜 화면 받음",
@@ -131,7 +131,7 @@
      "addr": "a102.ohli24.net",
      "link": "https://a102.ohli24.net",
      "state": "ok",
-     "checkedAt": "2026-12-30T02:52:39.248Z",
+     "checkedAt": "2026-12-30T03:22:39.913Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.32",
@@ -199,7 +199,7 @@
      "addr": "www.aniya24.com",
      "link": "https://www.aniya24.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T02:52:39.361Z",
+     "checkedAt": "2026-12-30T03:22:40.038Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "",
@@ -385,7 +385,7 @@
      "addr": "mtoon191.asia",
      "link": "https://mtoon191.asia",
      "state": "ok",
-     "checkedAt": "2026-12-30T02:52:39.543Z",
+     "checkedAt": "2026-12-30T03:22:40.201Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.65",
@@ -425,7 +425,7 @@
      "addr": "newxtoon5.com",
      "link": "https://newxtoon5.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T02:52:39.870Z",
+     "checkedAt": "2026-12-30T03:22:40.638Z",
      "msg": "사이트가 열림 (HTTP 200)",
      "since": "",
      "js": "0.3.87",
@@ -445,7 +445,7 @@
      "addr": "comic.naver.com",
      "link": "https://comic.naver.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T02:52:41.206Z",
+     "checkedAt": "2026-12-30T03:22:41.465Z",
      "msg": "서버 응답 (HTTP 302)",
      "since": "",
      "js": "0.1.38",
@@ -462,8 +462,8 @@
     {
      "key": "bookkor",
      "name": "북코 소설",
-     "addr": "028.bookkor.com",
-     "link": "https://028.bookkor.com",
+     "addr": "029.bookkor.com",
+     "link": "https://029.bookkor.com",
      "state": "bad",
      "checkedAt": "2026-12-30T00:38:42.595Z",
      "msg": "주소가 바뀐 것 같아요. 브라우저에서 사이트가 열리면 그 주소를 검색창에 붙여 넣어 주세요. 브라우저에서는 열리는데 앱에서만 안 되면: 잠시 뒤 다시 · 앱 완전히 껐다 켜기 · 유니콘 등 DNS 앱을 쓰면 DNS 를 Google 로. [사이트가 접속을 막았어요 (HTTP 403). 오른쪽 위 웹뷰로 한 번 열어 본 뒤 다시 시도해 주세요.]",
@@ -473,10 +473,10 @@
      "source": "안내: korsite.net",
      "indirect": false,
      "phone": null,
-     "addrSince": "2026-12-28",
+     "addrSince": "2026-12-30",
      "note": {
-      "d": "2026-12-28",
-      "t": "기본 주소 028.bookkor.com 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
+      "d": "2026-12-30",
+      "t": "기본 주소 029.bookkor.com 로 자동 변경 (옛 주소가 넘겨 줌, 30분 확인)"
      }
     },
     {
@@ -485,7 +485,7 @@
      "addr": "toki45.com",
      "link": "https://toki45.com",
      "state": "ok",
-     "checkedAt": "2026-12-30T02:52:41.335Z",
+     "checkedAt": "2026-12-30T03:22:41.584Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.19",
@@ -505,7 +505,7 @@
      "addr": "mangadex.org",
      "link": "https://mangadex.org",
      "state": "ok",
-     "checkedAt": "2026-12-30T02:52:41.527Z",
+     "checkedAt": "2026-12-30T03:22:41.821Z",
      "msg": "서버 응답 · 해외 접속만 막힘 (HTTP 403)",
      "since": "",
      "js": "0.1.4",
